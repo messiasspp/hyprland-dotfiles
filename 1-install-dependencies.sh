@@ -1,6 +1,15 @@
 #!/bin/bash
 
 packages=(
+  hyprland
+  waybar
+  wofi
+  kitty
+  qt5ct
+  playerctl
+  wireplumber
+  ffmpeg
+  lm_sensors
   cmake
   meson
   scdoc
@@ -10,7 +19,6 @@ packages=(
   gst-plugins-good 
   gst-plugins-bad 
   gst-plugins-ugly 
-  gstreamer-vaapi 
   x265 
   x264 
   lame
@@ -20,21 +28,20 @@ packages=(
   fmt
   wayland
   chrono-date
-  libgtk-3-dev
-  libgirepository1.0-dev
+  gtk3
+  gobject-introspection
   libpulse
   libnl
-  libappindicator-gtk3
+  libayatana-appindicator
   libdbusmenu-gtk3
-  libsndio
-  xkbregistry
+  sndio
+  libxkbcommon
   upower
 
   noto-fonts
   noto-fonts-cjk
   noto-fonts-emoji
   noto-fonts-extra
-  ttf-font-awesome
   ttf-jetbrains-mono
   ttf-fira-code
   ttf-ms-fonts
@@ -113,9 +120,7 @@ install_packages() {
     HELPER="yay"
   fi
 
-  for package in "${packages[@]}"; do
-    $HELPER -S --noconfirm --needed "$package"
-  done
+  $HELPER -S --noconfirm --needed "${packages[@]}"
 }
 
 install_zsh_ohmyzsh_p10k() {
