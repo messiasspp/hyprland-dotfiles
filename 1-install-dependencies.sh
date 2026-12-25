@@ -49,7 +49,6 @@ packages=(
   ttf-ms-fonts
   otf-font-awesome
 
-  polkit-kde-agent 
   qt5-wayland 
   qt6-wayland 
   glib2-devel 
@@ -74,6 +73,7 @@ packages=(
   hypridle 
   hyprlock 
   hyprpicker 
+  hyprpolkitagent
 
   bluez
   bluez-utils
