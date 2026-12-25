@@ -147,7 +147,7 @@ install_zsh_ohmyzsh_p10k() {
     git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$ZSH_CUSTOM_DIR/plugins/zsh-syntax-highlighting"
   fi
   
-  sudo chsh -s $(which zsh) $(whoami)
+  sudo chsh -s "$(which zsh)" "$(whoami)"
 }
 
 gtk_configuration() {
