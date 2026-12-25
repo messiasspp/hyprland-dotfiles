@@ -252,7 +252,7 @@
   },
   "custom/random-theme": {
     "format": "\uf55d",
-    "on-click": "waypaper --random",
+    "on-click": "waypaper --backend hyprpaper --random",
     "tooltip": true,
     "tooltip-format": "Random theme"
   },

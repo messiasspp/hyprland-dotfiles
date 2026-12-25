@@ -95,10 +95,17 @@ The default modifier key is `SUPER` (Windows key).
 | `SUPER + F` | Toggle Floating Mode |
 | `SUPER + V` | Clipboard History |
 | `SUPER + W` | Open Notification Center |
+| `SUPER + P` | Color Picker (`hyprpicker`) |
+| `SUPER + Escape` | Power Menu (`wleave`) |
+| `SUPER + T` | Toggle Special Workspace (`magic`) |
+| `SUPER + SHIFT + T` | Move Window to Special Workspace |
 | `SUPER + SHIFT + S` | Screenshot to Clipboard |
 | `SUPER + CTRL + SHIFT + S` | Screenshot to File |
 | `SUPER + 1-0` | Switch Workspaces |
 | `SUPER + CTRL + Arrows` | Switch Workspaces |
+| `SUPER + ALT + H/L` | Switch Workspaces |
+| `SUPER + CTRL + H/J/K/L` | Move Window Focus |
+| `SUPER + SHIFT + H/J/K/L` | Move Window |
 
 ---
 
@@ -131,9 +138,13 @@ To change the logo shown in Waybar:
 - `wofi/`: Application launcher styles.
 - `kitty/`: Terminal emulator configuration.
 - `zsh/`: Zsh configuration files (`.zshrc`, `.p10k.zsh`).
-- `assets/`: Wallpapers and UI assets.
+- `assets/`: UI assets (logos, avatar, screenshots).
+- `wallpapers/`: Desktop wallpapers.
+- `wleave/`: Power menu configuration and styling.
+- `gtk-3.0/` & `gtk-4.0/`: GTK theme settings.
+- `qt5ct/`: Qt5 configuration.
 - `fonts/`: Custom fonts used in the setup.
-- `scripts/`: Various utility scripts for installation and setup.
+- `1-install-dependencies.sh`, `2-setup-links.sh`, `3-reboot-system.sh`: Installation, symlinking, and reboot scripts.
 
 ---
 
