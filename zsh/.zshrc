@@ -148,4 +148,4 @@ if [[ -f ~/.zshrc.local ]]; then
   source ~/.zshrc.local
 fi
 
-export PATH="$PATH:/home/msz/Development/flutter/bin"
+export PATH="$PATH:$HOME/Development/flutter/bin"

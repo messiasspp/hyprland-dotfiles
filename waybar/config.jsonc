@@ -178,7 +178,7 @@
     }
   },
   "network": {
-    "interface": "wlan0",
+    //"interface": "wlan0",
     "format": "{ifname}",
     "format-wifi": "\uf1eb ",
     "format-ethernet": "\uf796 ",

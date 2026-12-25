@@ -123,6 +123,10 @@ install_packages() {
   $HELPER -S --noconfirm --needed "${packages[@]}"
 }
 
+activate_services() {
+  sudo systemctl enable --now bluetooth.service
+}
+
 install_zsh_ohmyzsh_p10k() {
   echo ""
   echo ""
@@ -173,6 +177,7 @@ echo ">>> STARTED <<<"
 install_base
 install_aur_helper
 install_packages
+activate_services
 install_zsh_ohmyzsh_p10k
 gtk_configuration
 clean_temp
