@@ -65,6 +65,7 @@ packages=(
   nano-syntax-highlighting 
   zsh
   google-chrome
+  firefox
 
   swaync 
   hyprpaper 
