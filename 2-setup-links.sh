@@ -1,13 +1,13 @@
 #!/bin/bash
 
 user_confirmation() {
-  read -r -p "$1 [y/N] " response
+  read -r -p "$1 [Y/n] " response
   case "$response" in
-    [yY][eE][sS]|[yY])
-      true
+    [nN][oO]|[nN])
+      false
       ;;
     *)
-      false
+      true
       ;;
   esac
 }
@@ -16,7 +16,7 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 
 declare -A source_target_paths=(
   ["$HOME/.config/hypr"]="$SCRIPT_DIR/hypr"
-  ["$HOME/.local/share/fonts"]="$SCRIPT_DIR/fonts"
+  ["$HOME/.local/share/fonts/hyprland-dotfiles"]="$SCRIPT_DIR/fonts"
   ["$HOME/.config/kitty"]="$SCRIPT_DIR/kitty"
   ["$HOME/.config/waybar"]="$SCRIPT_DIR/waybar"
   ["$HOME/.config/wofi"]="$SCRIPT_DIR/wofi"
@@ -42,6 +42,11 @@ if user_confirmation "Do you want to backup your config before proceeding?"; the
   echo ">>> backups on $backup_dir"
 fi
 
+# Clean up legacy whole-directory fonts symlink if present
+if [ -L "$HOME/.local/share/fonts" ]; then
+  rm "$HOME/.local/share/fonts"
+fi
+
 for target in "${!source_target_paths[@]}"; do
   source="${source_target_paths[$target]}"
   
@@ -62,6 +67,11 @@ if [ -f "$SCRIPT_DIR/zsh/.zshrc.local" ]; then
   rm -rf "$HOME/.zshrc.local"
   ln -s "$SCRIPT_DIR/zsh/.zshrc.local" "$HOME/.zshrc.local"
   echo ">>> linked $SCRIPT_DIR/zsh/.zshrc.local -> $HOME/.zshrc.local"
+fi
+
+if command -v fc-cache &> /dev/null; then
+  fc-cache -f
+  echo ">>> refreshed font cache"
 fi
 
 echo ">>> finished"
