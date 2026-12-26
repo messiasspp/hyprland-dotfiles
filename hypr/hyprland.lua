@@ -71,7 +71,7 @@ local cliphist_watcher        = "wl-paste --watch cliphist store"
 local authentication_agent    = "systemctl --user start hyprpolkitagent"
 local copy_assets_to_tmp      = "mkdir -p " .. assets_tmp_dir .. " && cp -r " .. assets_dir .. "/* " .. assets_tmp_dir
 local start_webcam_window     = "ffplay -x 320 -y 240 /dev/video1"
-local wallpaper               = "waypaper --random"
+local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random"
 local cliphist_show           = "cliphist list | wofi --dmenu | cliphist decode | wl-copy"
 local wleave                  = "wleave"
 

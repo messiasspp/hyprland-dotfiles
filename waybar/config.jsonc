@@ -94,7 +94,11 @@
   "tray": {
     "icon-size": 17,
     "spacing": 1,
-    "reverse-direction": true
+    "reverse-direction": true,
+    "ignore-list": [
+      "blueman",
+      "nm-applet"
+    ]
   },
   "clock": {
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
@@ -187,6 +191,7 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)",
     "tooltip-format-ethernet": "{ifname}",
     "tooltip-format-disconnected": "Disconnected",
+    "on-click": "nm-connection-editor",
     "max-length": 50
   },
   "bluetooth": {
@@ -252,7 +257,7 @@
   },
   "custom/random-theme": {
     "format": "\uf55d",
-    "on-click": "waypaper --backend hyprpaper --random",
+    "on-click": "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random",
     "tooltip": true,
     "tooltip-format": "Random theme"
   },
