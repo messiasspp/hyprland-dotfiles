@@ -227,7 +227,7 @@
   },
   "custom/lock": {
     "format": "\uf2f5",
-    "on-click": "wleave",
+    "on-click": "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave",
     "tooltip": true,
     "tooltip-format": "Lock"
   },

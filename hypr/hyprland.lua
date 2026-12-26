@@ -64,7 +64,7 @@ local notification_center     = "swaync-client -t -sw"
 local apps                    = "wofi -H 600 -W 500 --show drun --allow-images --insensitive -l"
 local topbar                  = "waybar"
 local screenshot              = 'mkdir -p ' .. screenshot_dir .. ' && grim -g "$(slurp)" "' .. screenshot_dir .. '/screenshot-$(date +%Y%m%d%H%M%S).png" && ' .. file_manager .. ' ' .. screenshot_dir
-local screenshot_to_clipboard = 'grim -g "$(slurp -d)" - | wl-copy'
+local screenshot_to_clipboard = 'g=$(slurp -d) && grim -g "$g" - | wl-copy'
 local idle                    = "hypridle"
 local color_picker            = "hyprpicker -a --format=hex"
 local cliphist_watcher        = "wl-paste --watch cliphist store"
@@ -73,7 +73,7 @@ local copy_assets_to_tmp      = "mkdir -p " .. assets_tmp_dir .. " && cp -r " ..
 local start_webcam_window     = "ffplay -x 320 -y 240 /dev/video1"
 local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random"
 local cliphist_show           = "cliphist list | wofi --dmenu | cliphist decode | wl-copy"
-local wleave                  = "wleave"
+local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave"
 
 
 -------------------------------
@@ -92,6 +92,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 
 -- Toolkit
 hl.env("GDK_BACKEND", "wayland,x11,*")
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 hl.env("SDL_VIDEODRIVER", "wayland")
 hl.env("CLUTTER_BACKEND", "wayland")
 
@@ -120,8 +121,8 @@ hl.config({
         inactive_opacity = 0.9,
         blur = {
             enabled            = true,
-            size               = 8,
-            passes             = 3,
+            size               = 6,
+            passes             = 2,
             ignore_opacity     = true,
             new_optimizations  = true,
             xray               = false,
@@ -149,8 +150,9 @@ hl.config({
     },
 
     misc = {
-        force_default_wallpaper = -1,
-        disable_hyprland_logo   = false,
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
+        vrr                     = 2,
     },
 })
 
@@ -159,13 +161,13 @@ hl.curve("overshot",  { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.1} } })
 hl.curve("smoothOut", { type = "bezier", points = { {0.36, 0},   {0.66, -0.56} } })
 hl.curve("smoothIn",  { type = "bezier", points = { {0.25, 1},   {0.5, 1} } })
 
-hl.animation({ leaf = "windows",     enabled = true, speed = 5,  bezier = "overshot",  style = "slide" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 4,  bezier = "smoothOut", style = "slide" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 4,  bezier = "default" })
-hl.animation({ leaf = "border",      enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "fade",        enabled = true, speed = 10, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeOut",     enabled = true, speed = 10, bezier = "smoothOut" })
-hl.animation({ leaf = "workspaces",  enabled = true, speed = 6,  bezier = "smoothIn",  style = "slide" })
+hl.animation({ leaf = "windows",     enabled = true, speed = 4, bezier = "overshot",  style = "slide" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smoothOut", style = "slide" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "border",      enabled = true, speed = 6, bezier = "default" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 5, bezier = "smoothIn" })
+hl.animation({ leaf = "fadeOut",     enabled = true, speed = 5, bezier = "smoothOut" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 4, bezier = "smoothIn",  style = "slide" })
 
 
 ---------------
@@ -188,11 +190,6 @@ hl.config({
     cursor = {
         no_hardware_cursors = false,
     },
-})
-
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
 })
 
 
@@ -229,11 +226,11 @@ hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + CTRL + left",  hl.dsp.focus({ workspace = "e-1" }))
 
 -- Volume and brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ && notify-send -e -h string:x-canonical-private-synchronous:volume -h int:value:"$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2 * 100}')" "Volume: $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2 * 100}')%"]]), { repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%- && notify-send -e -h string:x-canonical-private-synchronous:volume -h int:value:"$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2 * 100}')" "Volume: $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2 * 100}')%"]]), { repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd([[wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -e -h string:x-canonical-private-synchronous:volume "Mute Toggled"]]), { repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd([[brightnessctl set 5%+ && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$(brightnessctl g | awk -v m="$(brightnessctl m)" '{print ($1/m)*100}')" "Brightness: $(brightnessctl g | awk -v m="$(brightnessctl m)" '{print int(($1/m)*100)}')%"]]), { repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd([[brightnessctl set 5%- && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$(brightnessctl g | awk -v m="$(brightnessctl m)" '{print ($1/m)*100}')" "Brightness: $(brightnessctl g | awk -v m="$(brightnessctl m)" '{print int(($1/m)*100)}')%"]]), { repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ && v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') && notify-send -e -h string:x-canonical-private-synchronous:volume -h int:value:"$v" "Volume: ${v}%"]]), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%- && v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') && notify-send -e -h string:x-canonical-private-synchronous:volume -h int:value:"$v" "Volume: ${v}%"]]), { repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd([[wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -e -h string:x-canonical-private-synchronous:volume "Mute Toggled"]]))
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd([[brightnessctl set 5%+ && b=$(brightnessctl -m | cut -d, -f4 | tr -d '%') && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$b" "Brightness: ${b}%"]]), { repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd([[brightnessctl set 5%- && b=$(brightnessctl -m | cut -d, -f4 | tr -d '%') && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$b" "Brightness: ${b}%"]]), { repeating = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -298,7 +295,6 @@ local blurred_layers = {
     "waybar",
     "wofi",
     "swaync-control-center",
-    "swww-daemon",
     "hyprlock",
     "wleave",
 }
@@ -317,6 +313,7 @@ end
 -------------------
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd(authentication_agent)
     hl.exec_cmd(notification)
     hl.exec_cmd(idle)
