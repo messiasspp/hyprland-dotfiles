@@ -85,6 +85,7 @@ local start_webcam_window     = "ffplay -x 320 -y 240 /dev/video1"
 local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random"
 local wallpaper_picker        = "waypaper"
 local cliphist_show           = "$HOME/.config/hypr/scripts/cliphist-wofi.sh"
+local desktop_cava            = "$HOME/.config/hypr/scripts/desktop-cava.py"
 local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave"
 
 
@@ -244,6 +245,7 @@ hl.bind(mainMod .. " + R", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(cliphist_show))
 hl.bind(mainMod .. " + C", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(desktop_cava .. " --toggle"))
 hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + grave", hl.dsp.workspace.toggle_special("term"))
 hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("music"))
@@ -312,6 +314,7 @@ hl.window_rule({
     match       = { float = false, workspace = "w[tv1]" },
     border_size = 0,
     rounding    = 0,
+    opacity     = 0.90,
 })
 hl.window_rule({
     name        = "no-gaps-f1",
@@ -418,4 +421,5 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size 18")
     hl.exec_cmd('hyprctl setcursor "Bibata-Modern-Classic" 18')
     hl.exec_cmd(copy_assets_to_tmp .. " && " .. topbar)
+    hl.exec_cmd(desktop_cava)
 end)

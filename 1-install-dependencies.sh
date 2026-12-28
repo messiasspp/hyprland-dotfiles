@@ -9,6 +9,7 @@ packages=(
   kitty
   qt5ct
   playerctl
+  cava
   wireplumber
   ffmpeg
   lm_sensors

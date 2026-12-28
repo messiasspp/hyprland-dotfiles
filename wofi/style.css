@@ -12,8 +12,8 @@
 
 window {
   border: 2px solid alpha(@primary, 0.75);
-  background-color: alpha(@background, 0.82);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(12deg, alpha(@primary, 0.14), alpha(@background, 0.88));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 #outer-box {

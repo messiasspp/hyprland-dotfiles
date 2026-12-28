@@ -58,11 +58,11 @@ window {{
 }}
 
 #media-card {{
-    background-color: alpha(@background, 0.88);
+    background-image: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.90));
     border: 2px solid alpha(@primary, 0.75);
     border-radius: 8px;
     padding: 12px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
 }}
 
 #art-frame {{
@@ -70,6 +70,7 @@ window {{
     background-color: alpha(@surface_container, 0.8);
     min-width: 112px;
     min-height: 112px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }}
 
 #art-placeholder {{
@@ -134,6 +135,7 @@ button.ctrl-btn {{
     padding: 4px 12px;
     min-width: 36px;
     min-height: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: all 160ms ease;
 }}
 
@@ -366,6 +368,9 @@ def main() -> None:
             length = max(0.0, int(len_s) / 1_000_000.0)
         except ValueError:
             length = 0.0
+        is_live = length > 86400.0
+        if is_live:
+            length = 0.0
 
         state["length"] = length
         state["updating"] = True
@@ -379,8 +384,8 @@ def main() -> None:
             scale.set_sensitive(False)
             adj.set_upper(1)
             adj.set_value(0)
-            pos_lbl.set_text(status)
-            len_lbl.set_text("")
+            pos_lbl.set_text(fmt_time(int(pos)) if is_live else status)
+            len_lbl.set_text("● LIVE" if is_live else "")
         state["updating"] = False
         return True
 

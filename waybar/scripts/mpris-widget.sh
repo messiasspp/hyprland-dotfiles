@@ -49,6 +49,9 @@ try:
     length = max(0, int(int(len_us_s) / 1_000_000))
 except ValueError:
     length = 0
+is_live = length > 86400
+if is_live:
+    length = 0
 
 def fmt(sec):
     return f"{sec // 60}:{sec % 60:02d}"
@@ -64,6 +67,8 @@ if length > 0:
     idx = min(width - 1, int(ratio * width))
     bar = "━" * idx + "●" + "─" * (width - idx - 1)
     lines.append(f"{bar}  {fmt(pos)} / {fmt(length)}")
+elif is_live:
+    lines.append(f"<b>● LIVE</b>  •  {fmt(pos)}")
 else:
     lines.append(f"Status: {html.escape(player or 'Media')} ({status})")
 lines.append("<i>Click: open media player  •  Scroll: prev/next</i>")

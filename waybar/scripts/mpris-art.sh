@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Resolves, caches, and center-crops current MPRIS album art to 128x128 PNG.
+# Resolves, caches, and center-crops current MPRIS album art to 256x256 PNG.
 set -euo pipefail
 
 CACHE_DIR="/tmp/mpris-art-cache"
@@ -20,7 +20,7 @@ import hashlib, os, shutil, subprocess, sys, tempfile, urllib.parse
 url = sys.argv[1].strip()
 cache_dir = sys.argv[2]
 digest = hashlib.sha1(url.encode("utf-8")).hexdigest()
-target = os.path.join(cache_dir, f"{digest}.png")
+target = os.path.join(cache_dir, f"{digest}-256.png")
 
 if os.path.exists(target) and os.path.getsize(target) > 0:
     print(target)
@@ -48,7 +48,7 @@ try:
 
     if shutil.which("magick"):
         r = subprocess.run(
-            ["magick", src, "-resize", "128x128^", "-gravity", "center", "-extent", "128x128", target],
+            ["magick", src, "-resize", "256x256^", "-gravity", "center", "-extent", "256x256", target],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             check=False,
