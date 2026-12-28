@@ -5,6 +5,7 @@
   font-family: "JetBrains Mono";
   font-size: 11px;
   font-weight: 700;
+  min-height: 0;
   padding: 0px;
   border-radius: 8px;
   border: none;
@@ -16,7 +17,7 @@
 /* WINDOW */
 window#waybar>box {
   background: alpha(@background, 0.72);
-  padding: 0px;
+  padding: 0px 4px;
   border-bottom: 2px solid alpha(@outline_variant, 0.45);
   border-radius: 0px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
@@ -30,69 +31,47 @@ window#waybar.hidden {
   opacity: 0.2;
 }
 
-/* MODULES */
+/* LAYOUT GROUPS */
 .modules-left,
 .modules-center,
 .modules-right {
-  padding: 4px 8px;
+  padding: 1px 4px;
 }
 
+/* PILLS */
 .modules-left>widget>*,
 .modules-center>widget>*,
 .modules-right>widget>* {
-  padding: 0px 10px;
-}
-
-.modules-left>widget>*,
-.modules-center>widget>*,
-.modules-right>widget>* {
-  background: linear-gradient(5deg, alpha(@on_surface, 0.15), alpha(@on_surface, 0.05), alpha(@on_surface, 0.15));
-  box-shadow: 0 0 8px -8px @surface_container_lowest;
+  background: alpha(@surface_container, 0.55);
+  border: 1px solid alpha(@outline_variant, 0.35);
   border-radius: 8px;
+  padding: 1px 8px;
+  margin: 2px 2px;
+  transition: all 200ms ease;
 }
 
-/* WORKSPACES */
-#workspaces {
-  padding: 0px;
+.modules-left>widget>*:hover,
+.modules-center>widget>*:hover,
+.modules-right>widget>*:hover {
+  background: alpha(@surface_container_high, 0.8);
+  border-color: alpha(@primary, 0.55);
 }
 
-#workspaces button {
-  background: transparent;
-  padding: 0px 4px;
-  margin: 0px;
-  border-radius: 8px;
-  box-shadow: 0px 0px 2px -2px rgba(0, 0, 0, 0.1);
-  transition: .2s;
-  transition-property: background;
-}
-
-#workspaces button.active {
-  background: linear-gradient(5deg, alpha(@primary, 0.5), alpha(@primary, 0.4), alpha(@primary, 0.5));
-  transition: 500ms;
-  transition-property: background;
-}
-
-#workspaces button:hover {
-  background: linear-gradient(5deg, alpha(@on_surface, 0.3), alpha(@on_surface, 0.2), alpha(@on_surface, 0.3));
-  transition: 500ms;
-  transition-property: background;
-}
-
-#workspaces button.active:hover {
-  background: linear-gradient(5deg, alpha(@primary, 0.4), alpha(@primary, 0.5), alpha(@primary, 0.4));
-  transition: 500ms;
-  transition-property: background;
-}
-
-/* STYLES */
+/* TRANSPARENT WRAPPER GROUPS */
 #window,
 #tools,
 #indicators {
   background: transparent;
-  box-shadow: none;
-  border-radius: 0px;
   border: none;
-  padding: 0px 3px;
+  box-shadow: none;
+  padding: 0px 2px;
+}
+
+#window:hover,
+#tools:hover,
+#indicators:hover {
+  background: transparent;
+  border: none;
 }
 
 #indicators>*>*,
@@ -103,34 +82,175 @@ window#waybar.hidden {
 #audio>*>*,
 #tools>*>*,
 #tray>*>* {
-  padding: 0px 4px;
+  padding: 0px 5px;
+  transition: all 200ms ease;
 }
 
+/* ICON BUTTONS IN #tools */
+#tools button,
+#custom-apps,
+#custom-picker,
+#custom-random-theme,
+#custom-cliphist,
+#custom-notification {
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin: 0px 1px;
+  background: alpha(@surface_container, 0.45);
+  border: 1px solid alpha(@outline_variant, 0.3);
+  transition: all 200ms ease;
+}
+
+#custom-apps:hover,
+#custom-picker:hover,
+#custom-random-theme:hover,
+#custom-cliphist:hover,
+#custom-notification:hover {
+  background: alpha(@primary_container, 0.75);
+  border-color: alpha(@primary, 0.7);
+  color: @on_primary_container;
+}
+
+/* WORKSPACES */
+#workspaces {
+  padding: 1px 2px;
+}
+
+#workspaces button {
+  background: transparent;
+  color: @on_surface_variant;
+  min-height: 0;
+  padding: 0px 6px;
+  margin: 0px 2px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  min-width: 14px;
+  transition: all 220ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#workspaces button label {
+  color: @on_surface_variant;
+}
+
+#workspaces button:hover {
+  background: alpha(@surface_container_high, 0.9);
+  border-color: alpha(@primary, 0.45);
+  color: @on_surface;
+}
+
+#workspaces button:hover label {
+  color: @on_surface;
+}
+
+#workspaces button.active {
+  background: @primary;
+  color: @on_primary;
+  min-width: 26px;
+  border-color: @primary;
+}
+
+#workspaces button.active label {
+  color: @on_primary;
+}
+
+#workspaces button.active:hover {
+  background: alpha(@primary, 0.85);
+}
+
+#workspaces button.urgent {
+  background: alpha(@error, 0.85);
+  color: @on_error;
+  border-color: @error;
+}
+
+#workspaces button.urgent label {
+  color: @on_error;
+}
+
+/* ACCENTED PILLS */
 #images {
-  background: linear-gradient(5deg, alpha(@secondary, 0.3), alpha(@secondary, 0.05), alpha(@secondary, 0.3));
+  background: linear-gradient(12deg, alpha(@secondary, 0.25), alpha(@surface_container, 0.55));
 }
 
 #system {
-  background: linear-gradient(5deg, alpha(@tertiary, 0.3), alpha(@tertiary, 0.05), alpha(@tertiary, 0.3));
+  background: linear-gradient(12deg, alpha(@tertiary, 0.22), alpha(@surface_container, 0.55));
 }
 
 #gpu {
-  background: linear-gradient(5deg, alpha(@primary, 0.3), alpha(@primary, 0.05), alpha(@primary, 0.3));
+  background: linear-gradient(12deg, alpha(@primary, 0.22), alpha(@surface_container, 0.55));
 }
 
 #audio {
-  background: linear-gradient(5deg, alpha(@primary_fixed_dim, 0.3), alpha(@primary_fixed_dim, 0.05), alpha(@primary_fixed_dim, 0.3));
+  background: linear-gradient(12deg, alpha(@primary_fixed_dim, 0.22), alpha(@surface_container, 0.55));
 }
 
 #clock {
-  background: linear-gradient(5deg, alpha(@primary, 0.3), alpha(@primary, 0.05), alpha(@primary, 0.3));
+  background: linear-gradient(12deg, alpha(@primary, 0.28), alpha(@surface_container, 0.6));
+  border-color: alpha(@primary, 0.4);
+  padding: 1px 10px;
 }
 
 #mpris {
-  background: linear-gradient(5deg, alpha(@secondary_fixed_dim, 0.3), alpha(@secondary_fixed_dim, 0.05), alpha(@secondary_fixed_dim, 0.3));
-  padding: 0px 12px;
+  background: linear-gradient(12deg, alpha(@secondary_fixed_dim, 0.24), alpha(@surface_container, 0.55));
+  padding: 1px 10px;
 }
 
+#custom-weather {
+  background: transparent;
+  border: none;
+}
+
+#custom-updates.has-updates {
+  background: transparent;
+  border: none;
+  color: @secondary;
+}
+
+#custom-updates.updated {
+  padding: 0px;
+  margin: 0px;
+  border: none;
+  background: transparent;
+}
+
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
+  background: alpha(@primary, 0.28);
+  border-color: alpha(@primary, 0.7);
+  color: @primary;
+}
+
+#custom-power {
+  padding: 1px 8px;
+  color: @error;
+  border-color: alpha(@error, 0.35);
+  transition: all 200ms ease;
+}
+
+#custom-power:hover {
+  background: alpha(@error, 0.35);
+  border-color: @error;
+  color: @on_surface;
+}
+
+/* MODULE STATES */
+#temperature.critical,
+#battery.critical {
+  color: @error;
+  border-color: alpha(@error, 0.6);
+}
+
+#battery.warning {
+  color: @tertiary;
+}
+
+#battery.charging {
+  color: @tertiary;
+}
+
+/* TOOLTIPS & TRAY MENUS */
 tooltip {
   background: alpha(@background, 0.9);
   border: 2px solid alpha(@primary, 0.65);
@@ -157,6 +277,7 @@ tooltip label {
   border-radius: 6px;
   padding: 4px 8px;
   color: @on_surface;
+  transition: all 150ms ease;
 }
 
 #tray menu menuitem:hover {

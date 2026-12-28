@@ -1,6 +1,7 @@
 {
   "layer": "top",
   "position": "top",
+  "height": 28,
   "spacing": 4,
   "reload_style_on_change": true,
   "modules-left": [
@@ -10,13 +11,16 @@
     "hyprland/window"
   ],
   "modules-center": [
-    "group/system"
+    "clock",
+    "custom/weather",
+    "mpris"
   ],
   "modules-right": [
-    "group/indicators",
+    "group/system",
+    "custom/updates",
     "group/audio",
-    "mpris",
-    "clock"
+    "group/indicators",
+    "custom/power"
   ],
   "group/images": {
     "orientation": "horizontal",
@@ -33,8 +37,7 @@
       "custom/picker",
       "custom/random-theme",
       "custom/cliphist",
-      "custom/notification",
-      "custom/lock"
+      "custom/notification"
     ]
   },
   "group/indicators": {
@@ -74,10 +77,10 @@
   },
   "hyprland/window": {
     "format": "{title}",
-    "max-length": 30,
+    "max-length": 28,
     "separate-outputs": true,
     "icon": true,
-    "icon-size": 16
+    "icon-size": 13
   },
   "hyprland/workspaces": {
     "disable-scroll": true,
@@ -89,11 +92,11 @@
   },
   "privacy": {
     "icon-size": 12,
-    "icon-spacing": 8
+    "icon-spacing": 6
   },
   "tray": {
-    "icon-size": 17,
-    "spacing": 1,
+    "icon-size": 16,
+    "spacing": 4,
     "reverse-direction": true,
     "ignore-list": [
       "blueman",
@@ -102,92 +105,106 @@
   },
   "clock": {
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
-    "format": "{:%h %d, %H:%M}",
-    "format-alt": "{:%h %d, %H:%M}"
+    "format": "󰥔 {:%H:%M}",
+    "format-alt": "󰃭 {:%a, %d %b %Y  %H:%M}"
+  },
+  "custom/weather": {
+    "exec": "$HOME/.config/waybar/scripts/weather.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "tooltip": true
+  },
+  "custom/updates": {
+    "exec": "$HOME/.config/waybar/scripts/updates.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "on-click": "kitty -e yay -Syu",
+    "tooltip": true
   },
   "cpu": {
-    "format": "\uf2db {usage}%",
+    "format": " {usage}%",
     "tooltip": true
   },
   "temperature": {
     "thermal-zone": 2,
     "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
     "critical-threshold": 80,
-    "format-critical": "{temperatureC}°C \uf2c7",
-    "format": "{temperatureC}°C \uf2c9"
+    "format-critical": " {temperatureC}°C",
+    "format": " {temperatureC}°C"
   },
   "memory": {
-    "format": "\uf538 {}%",
+    "format": " {}%",
     "tooltip": true,
-    "tooltip-format": "RAM Memory \uf538 {}",
-    "restart-interval": 1
+    "tooltip-format": "RAM Memory  {}%",
+    "interval": 2
   },
   "custom/root": {
     "exec": "df -h / | awk 'NR==2 {print $3\"/\"$2}'",
-    "format": "\uf1c0 {}",
+    "format": "󰋊 {}",
     "tooltip": true,
-    "tooltip-format": "Disk Usage \uf1c0 {}",
-    "restart-interval": 30
+    "tooltip-format": "Disk Usage 󰋊 {}",
+    "interval": 30
   },
   "custom/gpu_label": {
     "format": "GPU"
   },
   "custom/gpu": {
     "exec": "cat /sys/class/hwmon/hwmon1/device/gpu_busy_percent",
-    "format": "\uf2db {}%",
+    "format": " {}%",
     "tooltip": true,
-    "tooltip-format": "GPU \uf2db {}%",
-    "restart-interval": 1
+    "tooltip-format": "GPU {}%",
+    "interval": 1
   },
   "custom/gpu_temp": {
     "exec": "sensors amdgpu-pci-1000 | grep 'edge' | awk '{print int($2)}' | sed 's/+//'",
-    "format": "\uf2c8 {}°",
+    "format": " {}°",
     "tooltip": true,
-    "tooltip-format": "GPU Temp \uf2c8 {}°",
-    "restart-interval": 1
+    "tooltip-format": "GPU Temp {}°",
+    "interval": 1
   },
   "custom/gpu_freq": {
     "exec": "cat /sys/class/hwmon/hwmon1/device/pp_dpm_sclk | grep '\\*' | cut -d' ' -f2",
-    "format": "\uf625 {}",
+    "format": "󰓅 {}",
     "tooltip": true,
-    "tooltip-format": "GPU Freq \uf625 {}",
-    "restart-interval": 1
+    "tooltip-format": "GPU Freq {}",
+    "interval": 1
   },
   "custom/gpu_mem": {
     "exec": "cat /sys/class/hwmon/hwmon1/device/mem_busy_percent",
-    "format": "\uf538 {}%",
+    "format": " {}%",
     "tooltip": true,
-    "tooltip-format": "GPU Memory \uf2db {}%",
-    "restart-interval": 1
+    "tooltip-format": "GPU Memory {}%",
+    "interval": 1
   },
   "pulseaudio": {
-    "scroll-step": 1,
+    "scroll-step": 2,
     "on-click": "pavucontrol",
-    "format": "\uf590 {volume}% {format_source}",
-    "format-bluetooth": "\uf294 {volume}% {format_source}",
-    "format-bluetooth-muted": "\uf294 \uf6a9 {format_source}",
-    "format-muted": "\uf6a9 {format_source}",
-    "format-source": "\uf130 {volume}%",
-    "format-source-muted": "\uf6a9",
+    "format": "{icon} {volume}% {format_source}",
+    "format-bluetooth": "󰂱 {volume}% {format_source}",
+    "format-bluetooth-muted": "󰂱  {format_source}",
+    "format-muted": " {format_source}",
+    "format-source": " {volume}%",
+    "format-source-muted": "",
     "format-icons": {
-      "headphone": "\uf025",
-      "hands-free": "\uf590",
-      "headset": "\uf590",
-      "phone": "\uf590",
-      "portable": "\uf590",
-      "car": "\uf1b9",
+      "headphone": "󰋋",
+      "hands-free": "󰋋",
+      "headset": "󰋋",
+      "phone": "󰏲",
+      "portable": "󰄜",
+      "car": "󰄋",
       "default": [
-        "\uf028"
+        "",
+        "",
+        ""
       ]
     }
   },
   "network": {
-    //"interface": "wlan0",
     "format": "{ifname}",
-    "format-wifi": "\uf1eb ",
-    "format-ethernet": "\uf796 ",
-    "format-disconnected": "\uf127 ",
-    "tooltip-format": "{ifname} via {gwaddr} \uf6ff ",
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format": "{ifname} via {gwaddr}",
     "tooltip-format-wifi": "{essid} ({signalStrength}%)",
     "tooltip-format-ethernet": "{ifname}",
     "tooltip-format-disconnected": "Disconnected",
@@ -195,9 +212,9 @@
     "max-length": 50
   },
   "bluetooth": {
-    "format": "\uf294",
-    "format-connected": "\uf294 {device_alias}",
-    "format-connected-battery": "\uf294 {device_alias} {device_battery_percentage}%",
+    "format": "󰂯",
+    "format-connected": "󰂱 {device_alias}",
+    "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
     "format-disabled": "",
     "format-no-controller": "",
     "format-off": "",
@@ -216,47 +233,68 @@
       "critical": 15
     },
     "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
     "format-icons": [
-      "\uf244",
-      "\uf243",
-      "\uf242",
-      "\uf241",
-      "\uf240"
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
     ],
     "max-length": 25
   },
-  "custom/lock": {
-    "format": "\uf2f5",
+  "custom/power": {
+    "format": "⏻",
     "on-click": "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave",
+    "on-click-right": "hyprlock",
     "tooltip": true,
-    "tooltip-format": "Lock"
+    "tooltip-format": "Left: Power menu | Right: Lock"
   },
   "custom/apps": {
-    "format": "\uf0c9",
+    "format": "󰀻",
     "on-click": "wofi -H 600 -W 500 --show drun --allow-images --insensitive -l",
     "tooltip": true,
     "tooltip-format": "Apps"
   },
   "custom/picker": {
-    "format": "\uf1fb",
+    "format": "󰈊",
     "on-click": "hyprpicker -a --format=hex",
     "tooltip": true,
     "tooltip-format": "Color picker"
   },
   "custom/cliphist": {
-    "format": "\uf0ea",
+    "format": "󰅌",
     "on-click": "cliphist list | wofi --dmenu | cliphist decode | wl-copy",
     "tooltip": true,
-    "tooltip-format": "Cliphist"
+    "tooltip-format": "Clipboard history"
   },
   "custom/notification": {
-    "format": "\uf0f3",
-    "on-click": "swaync-client -t -sw",
     "tooltip": true,
-    "tooltip-format": "Notification"
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂚",
+      "dnd-notification": "󱏧",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󱅫",
+      "inhibited-none": "󰂚",
+      "dnd-inhibited-notification": "󱏧",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
   },
   "custom/random-theme": {
-    "format": "\uf55d",
+    "format": "󰸉",
     "on-click": "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random",
     "on-click-right": "waypaper",
     "tooltip": true,
@@ -264,28 +302,29 @@
   },
   "image#archlinux": {
     "path": "/tmp/hyprland-dotfiles/assets/archlinux-logo.png",
-    "size": 16,
+    "size": 14,
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "Arch Linux"
   },
   "image#hyprland": {
     "path": "/tmp/hyprland-dotfiles/assets/hyprland-logo.png",
-    "size": 16,
+    "size": 14,
     "interval": 5,
     "tooltip": true,
     "tooltip-format": "Hyprland"
   },
   "user": {
-    "format": "  {user}",
+    "format": " {user}",
     "avatar": "/tmp/hyprland-dotfiles/assets/user.png",
-    "width": 16,
-    "height": 18,
+    "width": 14,
+    "height": 14,
     "icon": true
   },
   "mpris": {
-    "format": "{player_icon} {title} - {artist}",
-    "format-paused": "{status_icon} <i>{title} - {artist}</i>",
+    "format": "{player_icon} {title}",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "tooltip-format": "{title} - {artist}",
     "player-icons": {
       "default": "󰎆",
       "spotify": "",
@@ -295,7 +334,7 @@
     "status-icons": {
       "paused": "󰏤"
     },
-    "max-length": 30,
+    "max-length": 28,
     "on-scroll-up": "playerctl next",
     "on-scroll-down": "playerctl previous",
     "on-click": "playerctl play-pause"
