@@ -1,4 +1,4 @@
-@import "./colors.css";
+@import url("file:///home/msz/.config/wofi/colors.css");
 
 * {
   font-family: "JetBrains Mono", sans-serif;
@@ -13,9 +13,9 @@
 }
 
 window {
-  border: 1px solid alpha(@primary, 0.4);
-  background-color: alpha(@background, 0.5);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  border: 2px solid alpha(@primary, 0.75);
+  background-color: alpha(@background, 0.82);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
 }
 
 #outer-box {
@@ -63,11 +63,11 @@ window {
 
 #entry:selected {
   border: 2px solid @primary;
-  background-color: @surface_container_high;
+  background-color: alpha(@primary_container, 0.85);
   color: @on_primary_container;
 }
 
 #img {
-  width: 48px;
-  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
 }

@@ -122,8 +122,20 @@ hl.config({
 
     decoration = {
         rounding         = 8,
+        rounding_power   = 2.0,
         active_opacity   = 1.0,
-        inactive_opacity = 0.9,
+        inactive_opacity = 0.94,
+        dim_inactive     = true,
+        dim_strength     = 0.08,
+        dim_special      = 0.35,
+        shadow = {
+            enabled        = true,
+            range          = 20,
+            render_power   = 3,
+            color          = "rgba(00000077)",
+            color_inactive = "rgba(00000033)",
+            offset         = { 0, 2 },
+        },
         blur = {
             enabled            = true,
             size               = 6,
@@ -161,18 +173,29 @@ hl.config({
     },
 })
 
--- Curves and animations
-hl.curve("overshot",  { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.1} } })
-hl.curve("smoothOut", { type = "bezier", points = { {0.36, 0},   {0.66, -0.56} } })
-hl.curve("smoothIn",  { type = "bezier", points = { {0.25, 1},   {0.5, 1} } })
+-- Curves and animations (tuned for 100Hz)
+hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1},   {0.32, 1} } })
+hl.curve("easeOutExpo",  { type = "bezier", points = { {0.16, 1},   {0.3, 1}  } })
+hl.curve("quick",        { type = "bezier", points = { {0.15, 0},   {0.1, 1}  } })
+hl.curve("almostLinear", { type = "bezier", points = { {0.5, 0.5},  {0.75, 1} } })
+hl.curve("snappySpring", { type = "spring", mass = 1, stiffness = 280, damping = 26 })
 
-hl.animation({ leaf = "windows",     enabled = true, speed = 4, bezier = "overshot",  style = "slide" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smoothOut", style = "slide" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "default" })
-hl.animation({ leaf = "border",      enabled = true, speed = 6, bezier = "default" })
-hl.animation({ leaf = "fade",        enabled = true, speed = 5, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeOut",     enabled = true, speed = 5, bezier = "smoothOut" })
-hl.animation({ leaf = "workspaces",  enabled = true, speed = 4, bezier = "smoothIn",  style = "slide" })
+hl.animation({ leaf = "windows",          enabled = true, speed = 4.5, spring = "snappySpring" })
+hl.animation({ leaf = "windowsIn",        enabled = true, speed = 4.0, spring = "snappySpring",  style = "popin 85%" })
+hl.animation({ leaf = "windowsOut",       enabled = true, speed = 2.5, bezier = "easeOutQuint",  style = "popin 85%" })
+hl.animation({ leaf = "windowsMove",      enabled = true, speed = 4.0, spring = "snappySpring" })
+hl.animation({ leaf = "border",           enabled = true, speed = 5.0, bezier = "easeOutQuint" })
+hl.animation({ leaf = "fadeIn",           enabled = true, speed = 2.2, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut",          enabled = true, speed = 1.8, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeSwitch",       enabled = true, speed = 3.0, bezier = "quick" })
+hl.animation({ leaf = "fadeShadow",       enabled = true, speed = 3.0, bezier = "quick" })
+hl.animation({ leaf = "fadeDim",          enabled = true, speed = 3.0, bezier = "quick" })
+hl.animation({ leaf = "layersIn",         enabled = true, speed = 3.5, bezier = "easeOutExpo",   style = "popin 90%" })
+hl.animation({ leaf = "layersOut",        enabled = true, speed = 2.0, bezier = "easeOutQuint",  style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",     enabled = true, speed = 2.0, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeLayersOut",    enabled = true, speed = 1.5, bezier = "almostLinear" })
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 3.5, bezier = "easeOutExpo",   style = "slidefade 18%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3.8, bezier = "easeOutExpo",   style = "slidevert" })
 
 
 ---------------
@@ -266,6 +289,22 @@ hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
+-- Smart gaps: no gaps, borders, or rounding when only 1 tiled window is visible
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+hl.window_rule({
+    name        = "no-gaps-wtv1",
+    match       = { float = false, workspace = "w[tv1]" },
+    border_size = 0,
+    rounding    = 0,
+})
+hl.window_rule({
+    name        = "no-gaps-f1",
+    match       = { float = false, workspace = "f[1]" },
+    border_size = 0,
+    rounding    = 0,
+})
+
 hl.window_rule({
     name           = "suppress-maximize-events",
     match          = { class = ".*" },
@@ -292,24 +331,56 @@ hl.window_rule({
     float = true,
 })
 
+-- Utility dialogs and popups
+local floating_utility_classes = {
+    "waypaper",
+    "org.pulseaudio.pavucontrol",
+    "pavucontrol",
+    "blueman-manager",
+    "nm-connection-editor",
+    "xdg-desktop-portal-gtk",
+}
+
+for _, cls in ipairs(floating_utility_classes) do
+    hl.window_rule({
+        name   = "float-" .. cls,
+        match  = { class = cls },
+        float  = true,
+        center = true,
+    })
+end
+
 
 ---------------------
 ---- LAYER RULES ----
 ---------------------
 
-local blurred_layers = {
+local full_blurred_layers = {
     "waybar",
-    "wofi",
-    "swaync-control-center",
     "hyprlock",
-    "wleave",
 }
 
-for _, ns in ipairs(blurred_layers) do
+for _, ns in ipairs(full_blurred_layers) do
     hl.layer_rule({
         name  = "blur-" .. ns,
         match = { namespace = ns },
         blur  = true,
+    })
+end
+
+local overlay_blurred_layers = {
+    "wofi",
+    "swaync-control-center",
+    "swaync-notification-window",
+    "wleave",
+}
+
+for _, ns in ipairs(overlay_blurred_layers) do
+    hl.layer_rule({
+        name         = "blur-" .. ns,
+        match        = { namespace = ns },
+        blur         = true,
+        ignore_alpha = 0.05,
     })
 end
 
