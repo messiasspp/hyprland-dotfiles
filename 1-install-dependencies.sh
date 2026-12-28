@@ -57,6 +57,7 @@ packages=(
   cliphist 
   grim 
   slurp 
+  satty
   nautilus 
   bibata-cursor-theme 
   papirus-icon-theme 

@@ -2,10 +2,8 @@
 
 * {
   font-family: "JetBrains Mono", sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 2px;
-  margin: 2px;
   border-radius: 8px;
   background: transparent;
   box-shadow: none;
@@ -19,12 +17,12 @@ window {
 }
 
 #outer-box {
-  padding: 16px;
+  padding: 12px;
   background-color: transparent;
 }
 
 #scroll {
-  padding: 0 32px 0;
+  padding: 4px 4px;
   margin: 0px;
 }
 
@@ -39,25 +37,25 @@ window {
 }
 
 #inner-box {
-  padding: 0 16px 0;
+  padding: 4px;
   margin: 0px;
 }
 
 #input {
   background-color: @surface_container;
   border: 2px solid @primary;
-  padding: 18px 8px;
-  margin: 8px 0px;
-  font-size: 24px;
+  padding: 10px 14px;
+  margin: 4px 4px 10px 4px;
+  font-size: 16px;
   color: @on_surface;
 }
 
 #entry {
   border: 2px solid transparent;
   background: transparent;
-  padding: 4px 16px;
-  margin-top: 4px;
-  font-size: 20px;
+  padding: 8px 12px;
+  margin: 2px 0px;
+  font-size: 14px;
   color: @on_surface_variant;
 }
 
@@ -68,6 +66,7 @@ window {
 }
 
 #img {
-  min-width: 48px;
-  min-height: 48px;
+  min-width: 26px;
+  min-height: 26px;
+  margin-right: 10px;
 }

@@ -55,6 +55,12 @@ for i = 1, 10 do
     })
 end
 
+-- Dedicated scratchpad terminal
+hl.workspace_rule({
+    workspace        = "special:term",
+    on_created_empty = "kitty --class scratchpad-term -o remember_window_size=no -o initial_window_width=115c -o initial_window_height=32c",
+})
+
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -65,10 +71,11 @@ local file_manager            = "nautilus"
 local browser                 = "google-chrome-stable"
 local notification            = "swaync"
 local notification_center     = "swaync-client -t -sw"
-local apps                    = "wofi -H 600 -W 500 --show drun --allow-images --insensitive -l"
+local apps                    = "wofi --show drun"
 local topbar                  = "waybar"
-local screenshot              = 'mkdir -p ' .. screenshot_dir .. ' && grim -g "$(slurp)" "' .. screenshot_dir .. '/screenshot-$(date +%Y%m%d%H%M%S).png" && ' .. file_manager .. ' ' .. screenshot_dir
-local screenshot_to_clipboard = 'g=$(slurp -d) && grim -g "$g" - | wl-copy'
+local screenshot              = "$HOME/.config/hypr/scripts/screenshot.sh full"
+local screenshot_to_clipboard = "$HOME/.config/hypr/scripts/screenshot.sh region"
+local screenshot_annotate     = "$HOME/.config/hypr/scripts/screenshot.sh annotate"
 local idle                    = "hypridle"
 local color_picker            = "hyprpicker -a --format=hex"
 local cliphist_watcher        = "wl-paste --watch cliphist store"
@@ -77,7 +84,7 @@ local copy_assets_to_tmp      = "mkdir -p " .. assets_tmp_dir .. " && cp -r " ..
 local start_webcam_window     = "ffplay -x 320 -y 240 /dev/video1"
 local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random"
 local wallpaper_picker        = "waypaper"
-local cliphist_show           = "cliphist list | wofi --dmenu | cliphist decode | wl-copy"
+local cliphist_show           = "$HOME/.config/hypr/scripts/cliphist-wofi.sh"
 local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave"
 
 
@@ -238,11 +245,15 @@ hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(cliphist_show))
 hl.bind(mainMod .. " + C", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + grave", hl.dsp.workspace.toggle_special("term"))
+hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("music"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:music" }))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(color_picker))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(wleave))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot_to_clipboard))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(screenshot_annotate))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(start_webcam_window))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(wallpaper_picker))
 
@@ -260,6 +271,10 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAU
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd([[wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -e -h string:x-canonical-private-synchronous:volume "Mute Toggled"]]))
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd([[brightnessctl set 5%+ && b=$(brightnessctl -m | cut -d, -f4 | tr -d '%') && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$b" "Brightness: ${b}%"]]), { repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd([[brightnessctl set 5%- && b=$(brightnessctl -m | cut -d, -f4 | tr -d '%') && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$b" "Brightness: ${b}%"]]), { repeating = true })
+hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioPause",       hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"))
+hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -339,6 +354,8 @@ local floating_utility_classes = {
     "blueman-manager",
     "nm-connection-editor",
     "xdg-desktop-portal-gtk",
+    "scratchpad-term",
+    "com.gabm.satty",
 }
 
 for _, cls in ipairs(floating_utility_classes) do

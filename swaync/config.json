@@ -30,6 +30,8 @@
   "widgets": [
     "title",
     "dnd",
+    "volume",
+    "buttons-grid",
     "mpris",
     "notifications"
   ],
@@ -41,6 +43,38 @@
     },
     "dnd": {
       "text": "Do Not Disturb"
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": false
+    },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "󰤨",
+          "command": "nm-connection-editor"
+        },
+        {
+          "label": "󰂯",
+          "command": "blueman-manager"
+        },
+        {
+          "label": "󰹑",
+          "command": "bash -c '$HOME/.config/hypr/scripts/screenshot.sh annotate'"
+        },
+        {
+          "label": "󰸉",
+          "command": "waypaper"
+        },
+        {
+          "label": "󰌾",
+          "command": "hyprlock"
+        },
+        {
+          "label": "⏻",
+          "command": "bash -c 'GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave'"
+        }
+      ]
     },
     "mpris": {
       "image-size": 64,

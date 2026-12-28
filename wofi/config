@@ -1,0 +1,11 @@
+width=520
+height=440
+location=center
+show=drun
+prompt=Search apps...
+allow_images=true
+image_size=26
+insensitive=true
+no_actions=true
+halign=fill
+content_halign=fill

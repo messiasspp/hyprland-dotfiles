@@ -257,7 +257,7 @@
   },
   "custom/apps": {
     "format": "󰀻",
-    "on-click": "wofi -H 600 -W 500 --show drun --allow-images --insensitive -l",
+    "on-click": "wofi --show drun",
     "tooltip": true,
     "tooltip-format": "Apps"
   },
@@ -269,7 +269,7 @@
   },
   "custom/cliphist": {
     "format": "󰅌",
-    "on-click": "cliphist list | wofi --dmenu | cliphist decode | wl-copy",
+    "on-click": "$HOME/.config/hypr/scripts/cliphist-wofi.sh",
     "tooltip": true,
     "tooltip-format": "Clipboard history"
   },
