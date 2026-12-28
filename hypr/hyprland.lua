@@ -399,6 +399,7 @@ local overlay_blurred_layers = {
     "wleave",
     "waybar-media-popup",
     "waybar-audio-popup",
+    "waybar-system-popup",
 }
 
 for _, ns in ipairs(overlay_blurred_layers) do

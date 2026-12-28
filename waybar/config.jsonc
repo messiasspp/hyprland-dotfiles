@@ -141,26 +141,30 @@
   },
   "cpu": {
     "format": " {usage}%",
+    "on-click": "$HOME/.config/waybar/scripts/system-popup.py &",
     "tooltip": true,
-    "tooltip-format": "<b>  CPU</b>\nUsage: <b>{usage}%</b>\nAvg Freq: <b>{avg_frequency} GHz</b>\nLoad: <b>{load}</b>"
+    "tooltip-format": "<b>  CPU</b>\nUsage: <b>{usage}%</b>\nAvg Freq: <b>{avg_frequency} GHz</b>\nLoad: <b>{load}</b>\n<i>Click: system monitor</i>"
   },
   "temperature": {
     "thermal-zone": 2,
     "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
     "critical-threshold": 80,
+    "on-click": "$HOME/.config/waybar/scripts/system-popup.py &",
     "format-critical": " {temperatureC}°C",
     "format": " {temperatureC}°C",
-    "tooltip-format": "<b>  CPU Temperature</b>\nCurrent: <b>{temperatureC}°C</b> ({temperatureF}°F)"
+    "tooltip-format": "<b>  CPU Temperature</b>\nCurrent: <b>{temperatureC}°C</b> ({temperatureF}°F)\n<i>Click: system monitor</i>"
   },
   "memory": {
     "format": " {}%",
+    "on-click": "$HOME/.config/waybar/scripts/system-popup.py &",
     "tooltip": true,
-    "tooltip-format": "<b>  Memory</b>\nRAM: <b>{used:0.1f} GiB</b> / {total:0.1f} GiB ({percentage}%)\nSwap: <b>{swapUsed:0.1f} GiB</b> / {swapTotal:0.1f} GiB",
+    "tooltip-format": "<b>  Memory</b>\nRAM: <b>{used:0.1f} GiB</b> / {total:0.1f} GiB ({percentage}%)\nSwap: <b>{swapUsed:0.1f} GiB</b> / {swapTotal:0.1f} GiB\n<i>Click: system monitor</i>",
     "interval": 2
   },
   "custom/root": {
-    "exec": "python3 -c 'import json, subprocess; parts = subprocess.check_output([\"df\", \"-hP\", \"/\"], text=True).splitlines()[1].split(); print(json.dumps({\"text\": f\"{parts[2]}/{parts[1]}\", \"tooltip\": f\"<b>󰋊  Root Disk (/)</b>\\nUsed: <b>{parts[2]}</b> / {parts[1]} ({parts[4]})\\nAvailable: <b>{parts[3]}</b>\"}))'",
+    "exec": "python3 -c 'import json, subprocess; parts = subprocess.check_output([\"df\", \"-hP\", \"/\"], text=True).splitlines()[1].split(); print(json.dumps({\"text\": f\"{parts[2]}/{parts[1]}\", \"tooltip\": f\"<b>󰋊  Root Disk (/)</b>\\nUsed: <b>{parts[2]}</b> / {parts[1]} ({parts[4]})\\nAvailable: <b>{parts[3]}</b>\\n<i>Click: system monitor</i>\"}))'",
     "return-type": "json",
+    "on-click": "$HOME/.config/waybar/scripts/system-popup.py &",
     "format": "󰋊 {}",
     "tooltip": true,
     "interval": 30

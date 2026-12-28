@@ -63,6 +63,7 @@
 }
 
 .widget-title > button {
+  background-image: none;
   background: alpha(@primary, 0.2);
   border: 2px solid alpha(@primary, 0.6);
   border-radius: 8px;
@@ -71,6 +72,7 @@
 }
 
 .widget-title > button:hover {
+  background-image: none;
   background: @primary;
   color: @on_primary;
 }
@@ -99,6 +101,7 @@
 }
 
 .widget-volume > box > button {
+  background-image: none;
   background: transparent;
   border: none;
   color: @primary;
@@ -115,6 +118,14 @@
   border-radius: 6px;
 }
 
+.per-app-volume {
+  background-color: alpha(@surface_container_low, 0.8);
+  border: 1px solid alpha(@outline_variant, 0.45);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+
 .widget-buttons-grid {
   padding: 4px 0;
   margin: 6px 0;
@@ -122,6 +133,7 @@
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button {
+  background-image: none;
   background: alpha(@surface_container, 0.8);
   border: 2px solid alpha(@outline_variant, 0.55);
   border-radius: 8px;
@@ -133,6 +145,7 @@
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background-image: none;
   background: alpha(@primary_container, 0.85);
   border-color: @primary;
   color: @on_primary_container;

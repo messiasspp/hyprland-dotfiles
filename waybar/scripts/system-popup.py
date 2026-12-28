@@ -1,0 +1,514 @@
+#!/usr/bin/env python3
+"""Interactive Wayland layer-shell System Monitor popup synced with Waybar theme."""
+
+import ctypes
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import traceback
+
+PID_FILE = "/tmp/waybar-system-popup.pid"
+LOG_FILE = "/tmp/waybar-system-popup.log"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+COLORS_CANDIDATES = [
+    os.path.expanduser("~/.config/waybar/colors.css"),
+    os.path.join(os.path.dirname(SCRIPT_DIR), "colors.css"),
+]
+
+
+def toggle_existing() -> bool:
+    if os.path.exists(PID_FILE):
+        try:
+            with open(PID_FILE, "r", encoding="utf-8") as f:
+                pid = int(f.read().strip())
+            if pid != os.getpid():
+                os.kill(pid, signal.SIGTERM)
+                return True
+        except (ValueError, ProcessLookupError, PermissionError, OSError):
+            pass
+    return False
+
+
+def write_pid() -> None:
+    try:
+        with open(PID_FILE, "w", encoding="utf-8") as f:
+            f.write(str(os.getpid()))
+    except OSError:
+        pass
+
+
+def cleanup_pid(*_args) -> None:
+    try:
+        if os.path.exists(PID_FILE):
+            with open(PID_FILE, "r", encoding="utf-8") as f:
+                if f.read().strip() == str(os.getpid()):
+                    os.remove(PID_FILE)
+    except OSError:
+        pass
+
+
+def build_css() -> str:
+    colors_path = next((p for p in COLORS_CANDIDATES if os.path.exists(p)), COLORS_CANDIDATES[-1])
+    return f"""
+@import url("file://{colors_path}");
+
+window {{
+    background: transparent;
+}}
+
+#sys-card {{
+    background-image: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.92));
+    border: 2px solid alpha(@primary, 0.75);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}}
+
+#sys-title {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: @on_surface;
+}}
+
+#sys-uptime {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: @on_surface_variant;
+}}
+
+#metric-box {{
+    background-color: alpha(@surface_container, 0.72);
+    border: 1px solid alpha(@outline_variant, 0.5);
+    border-radius: 8px;
+    padding: 8px 10px;
+}}
+
+#metric-label {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: @on_surface;
+}}
+
+#metric-val {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: @on_surface_variant;
+}}
+
+progressbar trough {{
+    background-color: @surface_container_high;
+    border-radius: 4px;
+    min-height: 7px;
+}}
+
+progressbar progress {{
+    background-image: none;
+    background-color: @primary;
+    border-radius: 4px;
+    min-height: 7px;
+}}
+
+#proc-row {{
+    background-color: alpha(@surface_container, 0.65);
+    border: 1px solid alpha(@outline_variant, 0.4);
+    border-radius: 6px;
+    padding: 4px 8px;
+}}
+
+#proc-name {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: @on_surface;
+}}
+
+#proc-stat {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: @on_surface_variant;
+}}
+
+button.sort-btn {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: @on_surface_variant;
+    background-image: none;
+    background-color: alpha(@surface_container, 0.8);
+    border: 1px solid alpha(@outline_variant, 0.6);
+    border-radius: 6px;
+    padding: 2px 8px;
+    transition: all 160ms ease;
+}}
+
+button.sort-active {{
+    background-image: none;
+    background-color: alpha(@primary, 0.28);
+    border-color: @primary;
+    color: @on_surface;
+}}
+
+button.sort-active label {{
+    color: @on_surface;
+}}
+
+button.kill-btn {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    color: @on_surface_variant;
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0px 4px;
+    min-width: 18px;
+    min-height: 18px;
+}}
+
+button.kill-btn:hover {{
+    background-color: alpha(@error, 0.28);
+    color: @error;
+}}
+
+button.footer-btn {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: @on_surface_variant;
+    background-image: none;
+    background-color: alpha(@surface_container, 0.72);
+    border: 1px solid alpha(@outline_variant, 0.6);
+    border-radius: 8px;
+    padding: 5px 10px;
+    transition: all 160ms ease;
+}}
+
+button.footer-btn:hover {{
+    background-image: none;
+    background-color: alpha(@primary_container, 0.85);
+    border-color: @primary;
+    color: @on_primary_container;
+}}
+
+button.close-btn {{
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 13px;
+    color: @on_surface_variant;
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0px 4px;
+    min-width: 22px;
+    min-height: 22px;
+}}
+
+button.close-btn:hover {{
+    background-color: alpha(@error, 0.25);
+    color: @error;
+}}
+"""
+
+
+def read_cpu_sample() -> tuple[int, int]:
+    try:
+        with open("/proc/stat", "r", encoding="utf-8") as f:
+            parts = f.readline().split()[1:]
+        vals = [int(x) for x in parts]
+        idle = vals[3] + (vals[4] if len(vals) > 4 else 0)
+        total = sum(vals)
+        return idle, total
+    except OSError:
+        return 0, 0
+
+
+def read_cpu_temp() -> int | None:
+    for path in ("/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return int(f.read().strip()) // 1000
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def read_mem() -> tuple[float, float, float]:
+    info: dict[str, int] = {}
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) >= 2:
+                    info[parts[0].rstrip(":")] = int(parts[1])
+    except OSError:
+        return 0.0, 0.0, 0.0
+    total_kb = info.get("MemTotal", 1)
+    avail_kb = info.get("MemAvailable", 0)
+    used_kb = max(0, total_kb - avail_kb)
+    pct = used_kb / total_kb
+    return used_kb / (1024 * 1024), total_kb / (1024 * 1024), pct
+
+
+def read_disk() -> tuple[str, str, float]:
+    try:
+        out = subprocess.check_output(["df", "-hP", "/"], text=True, timeout=2).splitlines()[1].split()
+        used, total = out[2], out[1]
+        pct = int(out[4].rstrip("%")) / 100.0 if out[4].endswith("%") else 0.0
+        return used, total, max(0.0, min(1.0, pct))
+    except Exception:
+        return "?", "?", 0.0
+
+
+def read_uptime() -> str:
+    try:
+        with open("/proc/uptime", "r", encoding="utf-8") as f:
+            sec = int(float(f.read().split()[0]))
+        days, rem = divmod(sec, 86400)
+        hours, rem = divmod(rem, 3600)
+        mins = rem // 60
+        if days > 0:
+            return f"up {days}d {hours}h {mins}m"
+        return f"up {hours}h {mins}m"
+    except OSError:
+        return ""
+
+
+def read_top_procs(sort_by: str = "cpu", limit: int = 5) -> list[tuple[int, str, float, float]]:
+    flag = "-pcpu" if sort_by == "cpu" else "-pmem"
+    try:
+        out = subprocess.check_output(
+            ["ps", "-eo", "pid,comm,pcpu,pmem", "--no-headers", f"--sort={flag}"],
+            text=True,
+            timeout=2,
+        )
+    except Exception:
+        return []
+    rows: list[tuple[int, str, float, float]] = []
+    for line in out.splitlines():
+        parts = line.split(None, 3)
+        if len(parts) < 4:
+            continue
+        try:
+            pid = int(parts[0])
+            comm = parts[1]
+            pcpu = float(parts[2])
+            pmem = float(parts[3])
+            rows.append((pid, comm, pcpu, pmem))
+        except ValueError:
+            continue
+        if len(rows) >= limit:
+            break
+    return rows
+
+
+def main() -> None:
+    if toggle_existing():
+        sys.exit(0)
+
+    # gtk-layer-shell must be preloaded before libwayland-client (via Gtk/gi)
+    ctypes.CDLL("libgtk-layer-shell.so")
+
+    import gi
+
+    gi.require_version("Gdk", "3.0")
+    gi.require_version("Gtk", "3.0")
+    gi.require_version("GtkLayerShell", "0.1")
+    from gi.repository import Gdk, GLib, Gtk, GtkLayerShell, Pango
+
+    write_pid()
+
+    def on_sigterm(*_args):
+        cleanup_pid()
+        Gtk.main_quit()
+
+    signal.signal(signal.SIGTERM, on_sigterm)
+    signal.signal(signal.SIGINT, on_sigterm)
+
+    provider = Gtk.CssProvider()
+    provider.load_from_data(build_css().encode("utf-8"))
+    Gtk.StyleContext.add_provider_for_screen(
+        Gdk.Screen.get_default(),
+        provider,
+        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+    )
+
+    win = Gtk.Window()
+    win.set_decorated(False)
+    win.set_app_paintable(True)
+    visual = win.get_screen().get_rgba_visual()
+    if visual:
+        win.set_visual(visual)
+
+    GtkLayerShell.init_for_window(win)
+    GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
+    GtkLayerShell.set_namespace(win, "waybar-system-popup")
+    GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
+    GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.RIGHT, True)
+    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 4)
+    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.RIGHT, 260)
+    GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.ON_DEMAND)
+
+    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    card.set_name("sys-card")
+    card.set_size_request(350, -1)
+    win.add(card)
+
+    # Header
+    header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+    title_lbl = Gtk.Label(label="  System")
+    title_lbl.set_name("sys-title")
+    title_lbl.set_xalign(0)
+    uptime_lbl = Gtk.Label(label="")
+    uptime_lbl.set_name("sys-uptime")
+    close_btn = Gtk.Button(label="󰅖")
+    close_btn.get_style_context().add_class("close-btn")
+    header.pack_start(title_lbl, False, False, 0)
+    header.pack_start(uptime_lbl, True, True, 0)
+    header.pack_end(close_btn, False, False, 0)
+    card.pack_start(header, False, False, 0)
+
+    def make_metric(icon_title: str):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        box.set_name("metric-box")
+        top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        lbl = Gtk.Label(label=icon_title)
+        lbl.set_name("metric-label")
+        lbl.set_xalign(0)
+        val = Gtk.Label(label="—")
+        val.set_name("metric-val")
+        val.set_xalign(1)
+        top.pack_start(lbl, True, True, 0)
+        top.pack_end(val, False, False, 0)
+        bar = Gtk.ProgressBar()
+        box.pack_start(top, False, False, 0)
+        box.pack_start(bar, False, False, 0)
+        card.pack_start(box, False, False, 0)
+        return val, bar
+
+    cpu_val, cpu_bar = make_metric("  CPU")
+    ram_val, ram_bar = make_metric("  RAM")
+    disk_val, disk_bar = make_metric("󰋊  Disk (/)")
+
+    # Top processes header + sort toggles
+    proc_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+    proc_hdr.set_margin_top(2)
+    proc_title = Gtk.Label(label="Top Processes")
+    proc_title.set_name("metric-label")
+    proc_title.set_xalign(0)
+    sort_cpu_btn = Gtk.Button(label="CPU")
+    sort_cpu_btn.get_style_context().add_class("sort-btn")
+    sort_cpu_btn.get_style_context().add_class("sort-active")
+    sort_ram_btn = Gtk.Button(label="RAM")
+    sort_ram_btn.get_style_context().add_class("sort-btn")
+    proc_hdr.pack_start(proc_title, True, True, 0)
+    proc_hdr.pack_start(sort_cpu_btn, False, False, 0)
+    proc_hdr.pack_start(sort_ram_btn, False, False, 0)
+    card.pack_start(proc_hdr, False, False, 0)
+
+    procs_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    card.pack_start(procs_box, False, False, 0)
+
+    mon_cmd = "btop" if shutil.which("btop") else "top"
+    footer_btn = Gtk.Button(label=f"󰄨  Open {mon_cmd}")
+    footer_btn.get_style_context().add_class("footer-btn")
+    footer_btn.set_margin_top(2)
+    card.pack_start(footer_btn, False, False, 0)
+
+    state = {"prev_cpu": read_cpu_sample(), "sort": "cpu"}
+
+    def kill_pid(pid: int):
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except OSError:
+            pass
+        GLib.timeout_add(300, lambda: (refresh(), False)[1])
+
+    def set_sort(mode: str):
+        state["sort"] = mode
+        c_ctx = sort_cpu_btn.get_style_context()
+        r_ctx = sort_ram_btn.get_style_context()
+        if mode == "cpu":
+            c_ctx.add_class("sort-active")
+            r_ctx.remove_class("sort-active")
+        else:
+            r_ctx.add_class("sort-active")
+            c_ctx.remove_class("sort-active")
+        refresh()
+
+    def refresh() -> bool:
+        uptime_lbl.set_text(read_uptime())
+
+        # CPU
+        prev_idle, prev_total = state["prev_cpu"]
+        cur_idle, cur_total = read_cpu_sample()
+        state["prev_cpu"] = (cur_idle, cur_total)
+        d_total = max(1, cur_total - prev_total)
+        d_idle = max(0, cur_idle - prev_idle)
+        cpu_pct = max(0.0, min(1.0, 1.0 - (d_idle / d_total)))
+        temp = read_cpu_temp()
+        temp_s = f"  •  {temp}°C" if temp is not None else ""
+        cpu_val.set_text(f"{int(round(cpu_pct * 100))}%{temp_s}")
+        cpu_bar.set_fraction(cpu_pct)
+
+        # RAM
+        used_g, total_g, ram_pct = read_mem()
+        ram_val.set_text(f"{used_g:.1f} / {total_g:.1f} GiB")
+        ram_bar.set_fraction(ram_pct)
+
+        # Disk
+        d_used, d_total_s, d_pct = read_disk()
+        disk_val.set_text(f"{d_used} / {d_total_s} ({int(round(d_pct * 100))}%)")
+        disk_bar.set_fraction(d_pct)
+
+        # Top 5 processes
+        for child in procs_box.get_children():
+            procs_box.remove(child)
+        for pid, comm, pcpu, pmem in read_top_procs(state["sort"], 5):
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+            row.set_name("proc-row")
+            name_lbl = Gtk.Label(label=comm)
+            name_lbl.set_name("proc-name")
+            name_lbl.set_xalign(0)
+            name_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            name_lbl.set_max_width_chars(18)
+            stat_lbl = Gtk.Label(label=f"{pcpu:4.1f}%  {pmem:4.1f}%")
+            stat_lbl.set_name("proc-stat")
+            k_btn = Gtk.Button(label="󰅖")
+            k_btn.get_style_context().add_class("kill-btn")
+            k_btn.set_tooltip_text(f"Send SIGTERM to {comm} ({pid})")
+            k_btn.connect("clicked", lambda _b, p=pid: kill_pid(p))
+            row.pack_start(name_lbl, True, True, 0)
+            row.pack_start(stat_lbl, False, False, 0)
+            row.pack_end(k_btn, False, False, 0)
+            procs_box.pack_start(row, False, False, 0)
+        procs_box.show_all()
+        return True
+
+    sort_cpu_btn.connect("clicked", lambda _b: set_sort("cpu"))
+    sort_ram_btn.connect("clicked", lambda _b: set_sort("ram"))
+    footer_btn.connect("clicked", lambda _b: (subprocess.Popen(["kitty", "-e", mon_cmd]), cleanup_pid(), Gtk.main_quit()))
+    close_btn.connect("clicked", lambda _b: (cleanup_pid(), Gtk.main_quit()))
+    win.connect("key-press-event", lambda _w, e: (cleanup_pid(), Gtk.main_quit()) if e.keyval == Gdk.KEY_Escape else False)
+    win.connect("destroy", lambda _w: (cleanup_pid(), Gtk.main_quit()))
+
+    win.show_all()
+    refresh()
+    GLib.timeout_add(2000, refresh)
+    Gtk.main()
+    cleanup_pid()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        with open(LOG_FILE, "a", encoding="utf-8") as log:
+            traceback.print_exc(file=log)
+        raise

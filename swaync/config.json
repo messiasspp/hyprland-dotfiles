@@ -27,6 +27,20 @@
   "transition-time": 200,
   "hide-on-clear": false,
   "hide-on-action": true,
+  "notification-visibility": {
+    "volume-osd": {
+      "state": "transient",
+      "summary": "Volume:*"
+    },
+    "brightness-osd": {
+      "state": "transient",
+      "summary": "Brightness:*"
+    },
+    "mute-osd": {
+      "state": "transient",
+      "summary": "Mute Toggled"
+    }
+  },
   "widgets": [
     "title",
     "dnd",
@@ -46,7 +60,11 @@
     },
     "volume": {
       "label": "󰕾",
-      "show-per-app": false
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": true,
+      "expand-button-label": "",
+      "collapse-button-label": ""
     },
     "buttons-grid": {
       "actions": [
