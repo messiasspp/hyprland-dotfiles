@@ -198,14 +198,15 @@
   },
   "pulseaudio": {
     "scroll-step": 2,
-    "on-click": "pavucontrol",
+    "on-click": "$HOME/.config/waybar/scripts/audio-popup.py &",
+    "on-click-right": "pavucontrol",
     "format": "{icon} {volume}% {format_source}",
     "format-bluetooth": "󰂱 {volume}% {format_source}",
     "format-bluetooth-muted": "󰂱  {format_source}",
     "format-muted": " {format_source}",
     "format-source": " {volume}%",
     "format-source-muted": "",
-    "tooltip-format": "<b>󰕾  Audio</b>\nOutput: <b>{desc}</b>\nVolume: <b>{volume}%</b>\n<i>Scroll: volume  •  Click: pavucontrol</i>",
+    "tooltip-format": "<b>󰕾  Audio</b>\nOutput: <b>{desc}</b>\nVolume: <b>{volume}%</b>\n<i>Left: audio popup  •  Right: pavucontrol  •  Scroll: volume</i>",
     "format-icons": {
       "headphone": "󰋋",
       "hands-free": "󰋋",

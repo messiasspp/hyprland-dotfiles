@@ -67,6 +67,11 @@ window#waybar.hidden {
   padding: 0px 2px;
 }
 
+#tools {
+  padding: 0px;
+  margin: 2px 0px;
+}
+
 #window:hover,
 #tools:hover,
 #indicators:hover {
@@ -80,9 +85,13 @@ window#waybar.hidden {
 #images>*>*,
 #gpu>*>*,
 #audio>*>*,
-#tools>*>*,
 #tray>*>* {
   padding: 0px 5px;
+  transition: all 200ms ease;
+}
+
+#tools>*>* {
+  padding: 0px 1px;
   transition: all 200ms ease;
 }
 

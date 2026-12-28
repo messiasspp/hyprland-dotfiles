@@ -222,6 +222,7 @@ def render_frame(
     title: str = "",
     artist: str = "",
     hover_btn: str | None = None,
+    bass: float = 0.0,
 ) -> None:
     import cairo
 
@@ -284,6 +285,16 @@ def render_frame(
         art_y = lay["art_y"]
         sw = art_surface.get_width()
         sh = art_surface.get_height()
+        # Bass-reactive @primary glow halo around the cover art
+        if bass > 0.02:
+            glow_steps = 5
+            for gi in range(glow_steps, 0, -1):
+                spread = gi * (2.0 + bass * 3.0)
+                ga = (0.14 * bass * (1.0 - gi / (glow_steps + 1.2))) * vis
+                rounded_rect(ctx, art_x - spread, art_y - spread, art_size + spread * 2.0, art_size + spread * 2.0, 8.0 + spread * 0.5)
+                ctx.set_source_rgba(pri[0], pri[1], pri[2], ga)
+                ctx.fill()
+
         # Subtle shadow under cover art
         rounded_rect(ctx, art_x - 1.0, art_y + 3.0, art_size + 2.0, art_size + 2.0, 8.0)
         ctx.set_source_rgba(0.0, 0.0, 0.0, 0.35 * vis)
@@ -300,8 +311,9 @@ def render_frame(
 
         ctx.save()
         rounded_rect(ctx, art_x, art_y, art_size, art_size, 8.0)
-        ctx.set_source_rgba(pri[0], pri[1], pri[2], 0.75 * vis)
-        ctx.set_line_width(2.0)
+        border_alpha = min(1.0, (0.72 + bass * 0.28)) * vis
+        ctx.set_source_rgba(pri[0], pri[1], pri[2], border_alpha)
+        ctx.set_line_width(2.0 + bass * 1.0)
         ctx.stroke()
         ctx.restore()
 
@@ -394,6 +406,7 @@ def main() -> None:
     state = {
         "levels": [0.0] * NUM_BARS,
         "target_levels": [0.0] * NUM_BARS,
+        "bass": 0.0,
         "vis": 0.0,
         "target_vis": 0.0,
         "art_path": "",
@@ -619,6 +632,7 @@ def main() -> None:
             state["title"],
             state["artist"],
             state["hover_btn"],
+            state["bass"],
         )
         return False
 
@@ -642,6 +656,8 @@ def main() -> None:
             levels = state["levels"]
             for i in range(NUM_BARS):
                 levels[i] += (targets[i] - levels[i]) * 0.35
+            raw_bass = sum(levels[:6]) / 6.0 if target_v > 0 else 0.0
+            state["bass"] += (raw_bass - state["bass"]) * 0.25
 
         if state["vis"] == 0.0 and prev_v > 0.0:
             stop_cava()

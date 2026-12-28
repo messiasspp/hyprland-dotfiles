@@ -86,6 +86,7 @@ local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyp
 local wallpaper_picker        = "waypaper"
 local cliphist_show           = "$HOME/.config/hypr/scripts/cliphist-wofi.sh"
 local desktop_cava            = "$HOME/.config/hypr/scripts/desktop-cava.py"
+local keybinds_help           = "$HOME/.config/hypr/scripts/keybinds.py"
 local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave"
 
 
@@ -129,11 +130,12 @@ hl.config({
     },
 
     decoration = {
-        rounding         = 8,
-        rounding_power   = 2.0,
-        active_opacity   = 1.0,
-        inactive_opacity = 0.94,
-        dim_inactive     = true,
+        rounding           = 8,
+        rounding_power     = 2.0,
+        active_opacity     = 0.95,
+        inactive_opacity   = 0.88,
+        fullscreen_opacity = 0.95,
+        dim_inactive       = true,
         dim_strength     = 0.08,
         dim_special      = 0.35,
         shadow = {
@@ -178,6 +180,8 @@ hl.config({
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
         vrr                     = 2,
+        key_press_enables_dpms  = true,
+        mouse_move_enables_dpms = true,
     },
 })
 
@@ -252,6 +256,7 @@ hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("music"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:music" }))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(color_picker))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(wleave))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(keybinds_help))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot_to_clipboard))
@@ -314,7 +319,6 @@ hl.window_rule({
     match       = { float = false, workspace = "w[tv1]" },
     border_size = 0,
     rounding    = 0,
-    opacity     = 0.90,
 })
 hl.window_rule({
     name        = "no-gaps-f1",
@@ -394,6 +398,7 @@ local overlay_blurred_layers = {
     "swaync-notification-window",
     "wleave",
     "waybar-media-popup",
+    "waybar-audio-popup",
 }
 
 for _, ns in ipairs(overlay_blurred_layers) do
