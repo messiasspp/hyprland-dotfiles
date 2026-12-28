@@ -72,6 +72,11 @@ packages=(
   hyprpaper 
   waypaper
   matugen
+  gtk-layer-shell
+  python-gobject
+  python-cairo
+  pacman-contrib
+  imagemagick
   wleave-git 
   hypridle 
   hyprlock 
