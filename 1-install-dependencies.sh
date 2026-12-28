@@ -69,6 +69,7 @@ packages=(
   swaync 
   hyprpaper 
   waypaper
+  matugen
   wleave-git 
   hypridle 
   hyprlock 

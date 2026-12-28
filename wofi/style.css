@@ -1,4 +1,4 @@
-@import "./mocha.css";
+@import "./colors.css";
 
 * {
   font-family: "JetBrains Mono", sans-serif;
@@ -9,12 +9,12 @@
   border-radius: 8px;
   background: transparent;
   box-shadow: none;
-  color: @text;
+  color: @on_surface;
 }
 
 window {
-  border: 1px solid alpha(@mauve, 0.4);
-  background-color: alpha(@base, 0.5);
+  border: 1px solid alpha(@primary, 0.4);
+  background-color: alpha(@background, 0.5);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
 }
 
@@ -44,12 +44,12 @@ window {
 }
 
 #input {
-  background-color: @surface0;
-  border: 2px solid @mauve;
+  background-color: @surface_container;
+  border: 2px solid @primary;
   padding: 18px 8px;
   margin: 8px 0px;
   font-size: 24px;
-  color: @text;
+  color: @on_surface;
 }
 
 #entry {
@@ -58,13 +58,13 @@ window {
   padding: 4px 16px;
   margin-top: 4px;
   font-size: 20px;
-  color: @subtext0;
+  color: @on_surface_variant;
 }
 
 #entry:selected {
-  border: 2px solid @mauve;
-  background-color: @surface1;
-  color: @lavender;
+  border: 2px solid @primary;
+  background-color: @surface_container_high;
+  color: @on_primary_container;
 }
 
 #img {

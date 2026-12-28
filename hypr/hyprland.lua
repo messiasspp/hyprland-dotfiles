@@ -5,7 +5,11 @@
 ---- IMPORTS ----
 -----------------
 
-local colors = require("mocha")
+package.loaded["colors"] = nil
+local ok, colors = pcall(require, "colors")
+if not ok then
+    colors = require("mocha")
+end
 
 
 --------------
@@ -15,9 +19,9 @@ local colors = require("mocha")
 local screenshot_dir         = "$HOME/Pictures/Screenshots"
 local assets_dir             = "$HOME/hyprland-dotfiles/assets"
 local assets_tmp_dir         = "/tmp/hyprland-dotfiles/assets"
-local primary_active_color   = colors.mauve
-local secondary_active_color = colors.blue
-local inactive_color         = colors.surface0
+local primary_active_color   = colors.primary or colors.mauve
+local secondary_active_color = colors.tertiary or colors.blue
+local inactive_color         = colors.outline_variant or colors.surface0
 
 
 ---------------------------
@@ -72,6 +76,7 @@ local authentication_agent    = "systemctl --user start hyprpolkitagent"
 local copy_assets_to_tmp      = "mkdir -p " .. assets_tmp_dir .. " && cp -r " .. assets_dir .. "/* " .. assets_tmp_dir
 local start_webcam_window     = "ffplay -x 320 -y 240 /dev/video1"
 local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random"
+local wallpaper_picker        = "waypaper"
 local cliphist_show           = "cliphist list | wofi --dmenu | cliphist decode | wl-copy"
 local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave"
 
@@ -216,6 +221,7 @@ hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:mag
 hl.bind(mainMod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot_to_clipboard))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(start_webcam_window))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(wallpaper_picker))
 
 -- Mouse binds
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })

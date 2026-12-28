@@ -258,8 +258,9 @@
   "custom/random-theme": {
     "format": "\uf55d",
     "on-click": "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random",
+    "on-click-right": "waypaper",
     "tooltip": true,
-    "tooltip-format": "Random theme"
+    "tooltip-format": "Left: Random theme | Right: Wallpaper picker"
   },
   "image#archlinux": {
     "path": "/tmp/hyprland-dotfiles/assets/archlinux-logo.png",
