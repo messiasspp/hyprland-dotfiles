@@ -87,7 +87,7 @@ local wallpaper_picker        = "waypaper"
 local cliphist_show           = "$HOME/.config/hypr/scripts/cliphist-wofi.sh"
 local desktop_cava            = "$HOME/.config/hypr/scripts/desktop-cava.py"
 local keybinds_help           = "$HOME/.config/hypr/scripts/keybinds.py"
-local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave"
+local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220"
 
 
 -------------------------------

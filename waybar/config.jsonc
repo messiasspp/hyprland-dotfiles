@@ -88,7 +88,33 @@
     "warp-on-scroll": false,
     "show-special": true,
     "special-visible-only": true,
-    "format": "{name}"
+    "format": "{name}",
+    "format-window-separator": "\n",
+    "tooltip": true,
+    "tooltips": {
+      "default": "<b>Workspace {name}</b>\n{windows}",
+      "empty": "<b>Workspace {name}</b>\n<i>Empty workspace</i>",
+      "special": "<b>Special: {name}</b>\n{windows}"
+    },
+    "window-rewrite-default": "• {title}",
+    "window-rewrite": {
+      "class<google-chrome>": "  {title}",
+      "class<chromium>": "  {title}",
+      "class<firefox>": "  {title}",
+      "class<kitty>": "  {title}",
+      "class<scratchpad-term>": "  {title}",
+      "class<org.gnome.Nautilus>": "  {title}",
+      "class<nautilus>": "  {title}",
+      "class<spotify>": "  {title}",
+      "class<discord>": "  {title}",
+      "class<vesktop>": "  {title}",
+      "class<Code>": "󰨞  {title}",
+      "class<antigravity>": "󰨞  {title}",
+      "class<steam>": "  {title}",
+      "class<com.obsproject.Studio>": "󰑋  {title}",
+      "class<pavucontrol>": "󰕾  {title}",
+      "class<org.pulseaudio.pavucontrol>": "󰕾  {title}"
+    }
   },
   "privacy": {
     "icon-size": 12,
@@ -277,7 +303,7 @@
   },
   "custom/power": {
     "format": "⏻",
-    "on-click": "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave",
+    "on-click": "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220",
     "on-click-right": "hyprlock",
     "tooltip": true,
     "tooltip-format": "<b>⏻  Power</b>\nLeft: Power menu (<i>SUPER+ESC</i>)\nRight: Lock screen"

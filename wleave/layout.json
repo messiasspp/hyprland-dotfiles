@@ -1,7 +1,7 @@
 {
     "no-version-info": true,
     "close-on-lost-focus": true,
-    "show-keybinds": false,
+    "show-keybinds": true,
     "buttons": [
 	{
 	    "label" : "lock",

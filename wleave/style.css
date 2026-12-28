@@ -1,57 +1,40 @@
 @import "./colors.css";
 
 * {
-  background-image: none;
+  font-family: "JetBrains Mono", sans-serif;
+  box-shadow: none;
 }
 
 window {
-  background-color: alpha(@background, 0.78);
+  background-color: alpha(@background, 0.72);
 }
 
 button {
   color: @on_surface;
-  background-color: alpha(@surface_container, 0.65);
-  font-weight: bold;
-  font-size: 16px;
-  background-size: 0px;
-  box-shadow: 0 0 8px -8px rgba(0, 0, 0, 1);
+  background-image: linear-gradient(12deg, alpha(@primary, 0.14), alpha(@surface_container, 0.88));
+  font-weight: 700;
+  font-size: 15px;
   border-radius: 8px;
-  border: 2px solid alpha(@outline_variant, 0.5);
-  opacity: 0.75;
+  border: 2px solid alpha(@outline_variant, 0.65);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  transition: all 200ms ease;
 }
 
 button:focus,
 button:active,
 button:hover {
-  background-size: 0px;
-  background-color: alpha(@primary_container, 0.85);
+  background-image: linear-gradient(12deg, alpha(@primary, 0.30), alpha(@primary_container, 0.90));
   border: 2px solid @primary;
   color: @on_primary_container;
-  transition: 500ms;
-  transition-property: background;
-  opacity: 1;
 }
 
-#lock {
-  background-image: image(url("/usr/share/wleave/icons/lock.svg"), url("/usr/local/share/wleave/icons/lock.svg"));
-}
-
-#logout {
-  background-image: image(url("/usr/share/wleave/icons/logout.svg"), url("/usr/local/share/wleave/icons/logout.svg"));
-}
-
-#suspend {
-  background-image: image(url("/usr/share/wleave/icons/suspend.svg"), url("/usr/local/share/wleave/icons/suspend.svg"));
-}
-
-#hibernate {
-  background-image: image(url("/usr/share/wleave/icons/hibernate.svg"), url("/usr/local/share/wleave/icons/hibernate.svg"));
-}
-
-#shutdown {
-  background-image: image(url("/usr/share/wleave/icons/shutdown.svg"), url("/usr/local/share/wleave/icons/shutdown.svg"));
-}
-
-#reboot {
-  background-image: image(url("/usr/share/wleave/icons/reboot.svg"), url("/usr/local/share/wleave/icons/reboot.svg"));
+#shutdown:focus,
+#shutdown:active,
+#shutdown:hover,
+#reboot:focus,
+#reboot:active,
+#reboot:hover {
+  background-image: linear-gradient(12deg, alpha(@error, 0.32), alpha(@surface_container_high, 0.92));
+  border: 2px solid @error;
+  color: @error;
 }

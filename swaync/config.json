@@ -90,7 +90,7 @@
         },
         {
           "label": "⏻",
-          "command": "bash -c 'GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave'"
+          "command": "bash -c 'GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220'"
         }
       ]
     },
