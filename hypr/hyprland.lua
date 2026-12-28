@@ -87,6 +87,8 @@ local wallpaper_picker        = "waypaper"
 local cliphist_show           = "$HOME/.config/hypr/scripts/cliphist-wofi.sh"
 local desktop_cava            = "$HOME/.config/hypr/scripts/desktop-cava.py"
 local keybinds_help           = "$HOME/.config/hypr/scripts/keybinds.py"
+local workspace_overview      = "$HOME/.config/hypr/scripts/workspace-overview.py"
+local workspace_snap          = "$HOME/.config/hypr/scripts/workspace-snap.sh"
 local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220"
 
 
@@ -257,6 +259,7 @@ hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:mus
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(color_picker))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(wleave))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(keybinds_help))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(workspace_overview))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot_to_clipboard))
@@ -400,6 +403,7 @@ local overlay_blurred_layers = {
     "waybar-media-popup",
     "waybar-audio-popup",
     "waybar-system-popup",
+    "hypr-workspace-overview",
 }
 
 for _, ns in ipairs(overlay_blurred_layers) do
@@ -415,6 +419,10 @@ end
 -------------------
 ---- AUTOSTART ----
 -------------------
+
+hl.on("workspace.active", function()
+    hl.exec_cmd("sleep 0.35 && " .. workspace_snap)
+end)
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")

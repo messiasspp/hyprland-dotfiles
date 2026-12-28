@@ -22,6 +22,7 @@ FRIENDLY_ACTIONS = {
     "color_picker": "Color picker (hex)",
     "wleave": "Power menu (Wleave)",
     "keybinds_help": "Keybind cheat sheet",
+    "workspace_overview": "Workspace preview grid",
     "wallpaper_picker": "Wallpaper picker (Waypaper)",
     "screenshot": "Screenshot (full screen)",
     "screenshot_to_clipboard": "Screenshot (region → clipboard)",
@@ -95,6 +96,8 @@ def describe_action(raw: str) -> str:
     m = re.search(r'window\.move\(\{\s*direction\s*=\s*"([^"]+)"', raw)
     if m:
         return f"Move window {m.group(1)}"
+    if raw.startswith("function("):
+        return "Workspace overview (hyprexpo)"
     return raw
 
 
