@@ -390,6 +390,7 @@ local overlay_blurred_layers = {
     "swaync-control-center",
     "swaync-notification-window",
     "wleave",
+    "waybar-media-popup",
 }
 
 for _, ns in ipairs(overlay_blurred_layers) do

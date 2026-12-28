@@ -13,7 +13,7 @@
   "modules-center": [
     "clock",
     "custom/weather",
-    "mpris"
+    "custom/mpris"
   ],
   "modules-right": [
     "group/system",
@@ -104,9 +104,27 @@
     ]
   },
   "clock": {
-    "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "format": "󰥔 {:%H:%M}",
-    "format-alt": "󰃭 {:%a, %d %b %Y  %H:%M}"
+    "format-alt": "󰃭 {:%a, %d %b %Y  %H:%M}",
+    "tooltip-format": "<b>󰃭  {:%A, %d %B %Y}</b>\n<tt><small>{calendar}</small></tt>\n<i>Right-click: month/year  •  Scroll: prev/next</i>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<b>{}</b>",
+        "days": "{}",
+        "weeks": "<i>W{}</i>",
+        "weekdays": "<b>{}</b>",
+        "today": "<u><b>{}</b></u>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
   "custom/weather": {
     "exec": "$HOME/.config/waybar/scripts/weather.sh",
@@ -123,26 +141,28 @@
   },
   "cpu": {
     "format": " {usage}%",
-    "tooltip": true
+    "tooltip": true,
+    "tooltip-format": "<b>  CPU</b>\nUsage: <b>{usage}%</b>\nAvg Freq: <b>{avg_frequency} GHz</b>\nLoad: <b>{load}</b>"
   },
   "temperature": {
     "thermal-zone": 2,
     "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
     "critical-threshold": 80,
     "format-critical": " {temperatureC}°C",
-    "format": " {temperatureC}°C"
+    "format": " {temperatureC}°C",
+    "tooltip-format": "<b>  CPU Temperature</b>\nCurrent: <b>{temperatureC}°C</b> ({temperatureF}°F)"
   },
   "memory": {
     "format": " {}%",
     "tooltip": true,
-    "tooltip-format": "RAM Memory  {}%",
+    "tooltip-format": "<b>  Memory</b>\nRAM: <b>{used:0.1f} GiB</b> / {total:0.1f} GiB ({percentage}%)\nSwap: <b>{swapUsed:0.1f} GiB</b> / {swapTotal:0.1f} GiB",
     "interval": 2
   },
   "custom/root": {
-    "exec": "df -h / | awk 'NR==2 {print $3\"/\"$2}'",
+    "exec": "python3 -c 'import json, subprocess; parts = subprocess.check_output([\"df\", \"-hP\", \"/\"], text=True).splitlines()[1].split(); print(json.dumps({\"text\": f\"{parts[2]}/{parts[1]}\", \"tooltip\": f\"<b>󰋊  Root Disk (/)</b>\\nUsed: <b>{parts[2]}</b> / {parts[1]} ({parts[4]})\\nAvailable: <b>{parts[3]}</b>\"}))'",
+    "return-type": "json",
     "format": "󰋊 {}",
     "tooltip": true,
-    "tooltip-format": "Disk Usage 󰋊 {}",
     "interval": 30
   },
   "custom/gpu_label": {
@@ -185,6 +205,7 @@
     "format-muted": " {format_source}",
     "format-source": " {volume}%",
     "format-source-muted": "",
+    "tooltip-format": "<b>󰕾  Audio</b>\nOutput: <b>{desc}</b>\nVolume: <b>{volume}%</b>\n<i>Scroll: volume  •  Click: pavucontrol</i>",
     "format-icons": {
       "headphone": "󰋋",
       "hands-free": "󰋋",
@@ -204,10 +225,10 @@
     "format-wifi": "󰤨",
     "format-ethernet": "󰈀",
     "format-disconnected": "󰤭",
-    "tooltip-format": "{ifname} via {gwaddr}",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-    "tooltip-format-ethernet": "{ifname}",
-    "tooltip-format-disconnected": "Disconnected",
+    "tooltip-format": "<b>󰈀  {ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: {gwaddr}",
+    "tooltip-format-wifi": "<b>󰤨  {essid}</b> ({signalStrength}%)\nIP: <b>{ipaddr}/{cidr}</b>  •  {frequency} GHz\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Click: network editor</i>",
+    "tooltip-format-ethernet": "<b>󰈀  {ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: {gwaddr}\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Click: network editor</i>",
+    "tooltip-format-disconnected": "<b>󰤭  Disconnected</b>\n<i>Click: network editor</i>",
     "on-click": "nm-connection-editor",
     "max-length": 50
   },
@@ -220,10 +241,10 @@
     "format-off": "",
     "interval": 30,
     "on-click": "blueman-manager",
-    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+    "tooltip-format": "<b>󰂯  {controller_alias}</b>\n{controller_address}\nConnected: <b>{num_connections}</b>\n<i>Click: blueman</i>",
+    "tooltip-format-connected": "<b>󰂱  {controller_alias}</b>\nConnected ({num_connections}):\n{device_enumerate}\n<i>Click: blueman</i>",
+    "tooltip-format-enumerate-connected": "• <b>{device_alias}</b> ({device_address})",
+    "tooltip-format-enumerate-connected-battery": "• <b>{device_alias}</b> — <b>{device_battery_percentage}%</b>"
   },
   "battery": {
     "bat": "BAT0",
@@ -234,6 +255,7 @@
     },
     "format": "{icon} {capacity}%",
     "format-charging": "󰂄 {capacity}%",
+    "tooltip-format": "<b>󰁹  Battery ({capacity}%)</b>\nTime: <b>{timeTo}</b>\nPower: <b>{power:.1f} W</b>",
     "format-icons": [
       "󰁺",
       "󰁻",
@@ -253,25 +275,25 @@
     "on-click": "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave",
     "on-click-right": "hyprlock",
     "tooltip": true,
-    "tooltip-format": "Left: Power menu | Right: Lock"
+    "tooltip-format": "<b>⏻  Power</b>\nLeft: Power menu (<i>SUPER+ESC</i>)\nRight: Lock screen"
   },
   "custom/apps": {
     "format": "󰀻",
     "on-click": "wofi --show drun",
     "tooltip": true,
-    "tooltip-format": "Apps"
+    "tooltip-format": "<b>󰀻  App Launcher</b>\nShortcut: <i>SUPER + Z</i>"
   },
   "custom/picker": {
     "format": "󰈊",
     "on-click": "hyprpicker -a --format=hex",
     "tooltip": true,
-    "tooltip-format": "Color picker"
+    "tooltip-format": "<b>󰈊  Color Picker</b>\nShortcut: <i>SUPER + P</i>"
   },
   "custom/cliphist": {
     "format": "󰅌",
     "on-click": "$HOME/.config/hypr/scripts/cliphist-wofi.sh",
     "tooltip": true,
-    "tooltip-format": "Clipboard history"
+    "tooltip-format": "<b>󰅌  Clipboard History</b>\nShortcut: <i>SUPER + V</i>"
   },
   "custom/notification": {
     "tooltip": true,
@@ -298,7 +320,7 @@
     "on-click": "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random",
     "on-click-right": "waypaper",
     "tooltip": true,
-    "tooltip-format": "Left: Random theme | Right: Wallpaper picker"
+    "tooltip-format": "<b>󰸉  Wallpaper &amp; Theme</b>\nLeft: Random wallpaper\nRight: Open waypaper (<i>SUPER+SHIFT+B</i>)"
   },
   "image#archlinux": {
     "path": "/tmp/hyprland-dotfiles/assets/archlinux-logo.png",
@@ -321,22 +343,13 @@
     "height": 14,
     "icon": true
   },
-  "mpris": {
-    "format": "{player_icon} {title}",
-    "format-paused": "{status_icon} <i>{title}</i>",
-    "tooltip-format": "{title} - {artist}",
-    "player-icons": {
-      "default": "󰎆",
-      "spotify": "",
-      "firefox": "",
-      "chrome": ""
-    },
-    "status-icons": {
-      "paused": "󰏤"
-    },
-    "max-length": 28,
+  "custom/mpris": {
+    "exec": "$HOME/.config/waybar/scripts/mpris-widget.sh",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "$HOME/.config/waybar/scripts/media-popup.py &",
     "on-scroll-up": "playerctl next",
     "on-scroll-down": "playerctl previous",
-    "on-click": "playerctl play-pause"
+    "tooltip": true
   }
 }

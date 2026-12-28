@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Fetches current weather from wttr.in and outputs Waybar JSON.
+# Fetches current weather from wttr.in and outputs Waybar JSON with rich Pango tooltip.
 
 data=$(curl -sf --max-time 6 "https://wttr.in/?format=j1" 2>/dev/null || true)
 
 python3 - "$data" <<'PY'
-import json, sys
+import html, json, sys
 
 raw = sys.argv[1]
 if not raw.strip():
@@ -20,6 +20,8 @@ try:
     feels = cur.get("FeelsLikeC", "?")
     hum = cur.get("humidity", "?")
     wind = cur.get("windspeedKmph", "?")
+    uv = cur.get("uvIndex", "?")
+    vis = cur.get("visibility", "?")
     desc = cur.get("weatherDesc", [{}])[0].get("value", "").strip()
 
     icons = {
@@ -59,9 +61,18 @@ try:
     }
     icon = icons.get(code, "󰖐")
 
+    esc_area = html.escape(str(area))
+    esc_desc = html.escape(str(desc))
+    tooltip = (
+        f"<b>{icon}  {esc_area} — {esc_desc}</b>\n"
+        f"Temp: <b>{html.escape(str(temp))}°C</b> (Feels like <b>{html.escape(str(feels))}°C</b>)\n"
+        f"Humidity: <b>{html.escape(str(hum))}%</b>  •  Wind: <b>{html.escape(str(wind))} km/h</b>\n"
+        f"UV Index: <b>{html.escape(str(uv))}</b>  •  Visibility: <b>{html.escape(str(vis))} km</b>"
+    )
+
     print(json.dumps({
         "text": f"{icon} {temp}°C",
-        "tooltip": f"{area}: {desc}\nFeels like: {feels}°C\nHumidity: {hum}%\nWind: {wind} km/h",
+        "tooltip": tooltip,
     }))
 except Exception:
     print(json.dumps({"text": ""}))

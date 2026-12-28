@@ -190,9 +190,9 @@ window#waybar.hidden {
   padding: 1px 10px;
 }
 
-#mpris {
-  background: linear-gradient(12deg, alpha(@secondary_fixed_dim, 0.24), alpha(@surface_container, 0.55));
-  padding: 1px 10px;
+#custom-mpris {
+  background: transparent;
+  border: none;
 }
 
 #custom-weather {
@@ -252,17 +252,17 @@ window#waybar.hidden {
 
 /* TOOLTIPS & TRAY MENUS */
 tooltip {
-  background: alpha(@background, 0.9);
-  border: 2px solid alpha(@primary, 0.65);
+  background: alpha(@background, 0.94);
+  border: 2px solid alpha(@primary, 0.7);
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 tooltip label {
   color: @on_surface;
-  padding: 4px 8px;
+  padding: 8px 12px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 #tray menu {
