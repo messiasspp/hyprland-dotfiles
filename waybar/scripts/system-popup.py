@@ -2,6 +2,7 @@
 """Interactive Wayland layer-shell System Monitor popup synced with Waybar theme."""
 
 import ctypes
+import glob
 import os
 import shutil
 import signal
@@ -11,6 +12,7 @@ import traceback
 
 PID_FILE = "/tmp/waybar-system-popup.pid"
 LOG_FILE = "/tmp/waybar-system-popup.log"
+LEAVE_CLOSE_MS = 1200
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 COLORS_CANDIDATES = [
     os.path.expanduser("~/.config/waybar/colors.css"),
@@ -239,6 +241,72 @@ def read_cpu_temp() -> int | None:
     return None
 
 
+def _fmt_vram(used_mib: float, total_mib: float) -> str:
+    if total_mib <= 0:
+        return ""
+    if total_mib < 1024:
+        return f"{int(round(used_mib))}/{int(round(total_mib))} MiB"
+    return f"{used_mib / 1024:.1f}/{total_mib / 1024:.1f} GiB"
+
+
+def read_gpu() -> dict | None:
+    """Read live AMD GPU telemetry from sysfs, with nvidia-smi fallback."""
+    for dev_dir in sorted(glob.glob("/sys/class/drm/card[0-9]*/device")):
+        busy_path = os.path.join(dev_dir, "gpu_busy_percent")
+        if not os.path.isfile(busy_path):
+            continue
+        try:
+            with open(busy_path, "r", encoding="utf-8") as f:
+                busy = max(0, min(100, int(f.read().strip())))
+        except (OSError, ValueError):
+            continue
+
+        temp: int | None = None
+        for t_path in sorted(glob.glob(os.path.join(dev_dir, "hwmon", "hwmon*", "temp1_input"))):
+            try:
+                with open(t_path, "r", encoding="utf-8") as f:
+                    temp = int(f.read().strip()) // 1000
+                break
+            except (OSError, ValueError):
+                continue
+
+        vram_str = ""
+        used_path = os.path.join(dev_dir, "mem_info_vram_used")
+        total_path = os.path.join(dev_dir, "mem_info_vram_total")
+        try:
+            with open(used_path, "r", encoding="utf-8") as f:
+                used_b = int(f.read().strip())
+            with open(total_path, "r", encoding="utf-8") as f:
+                total_b = int(f.read().strip())
+            vram_str = _fmt_vram(used_b / (1024 * 1024), total_b / (1024 * 1024))
+        except (OSError, ValueError):
+            pass
+
+        return {"busy": busy, "temp": temp, "vram_str": vram_str}
+
+    if shutil.which("nvidia-smi"):
+        try:
+            out = subprocess.check_output(
+                [
+                    "nvidia-smi",
+                    "--query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total",
+                    "--format=csv,noheader,nounits",
+                ],
+                text=True,
+                timeout=2,
+            ).splitlines()[0]
+            parts = [p.strip() for p in out.split(",")]
+            if len(parts) >= 4:
+                busy = max(0, min(100, int(float(parts[0]))))
+                temp = int(float(parts[1]))
+                vram_str = _fmt_vram(float(parts[2]), float(parts[3]))
+                return {"busy": busy, "temp": temp, "vram_str": vram_str}
+        except Exception:
+            pass
+
+    return None
+
+
 def read_mem() -> tuple[float, float, float]:
     info: dict[str, int] = {}
     try:
@@ -390,11 +458,12 @@ def main() -> None:
         box.pack_start(top, False, False, 0)
         box.pack_start(bar, False, False, 0)
         card.pack_start(box, False, False, 0)
-        return val, bar
+        return box, val, bar
 
-    cpu_val, cpu_bar = make_metric("  CPU")
-    ram_val, ram_bar = make_metric("  RAM")
-    disk_val, disk_bar = make_metric("󰋊  Disk (/)")
+    _cpu_box, cpu_val, cpu_bar = make_metric("  CPU")
+    gpu_box, gpu_val, gpu_bar = make_metric("󰢮  GPU")
+    _ram_box, ram_val, ram_bar = make_metric("  RAM")
+    _disk_box, disk_val, disk_bar = make_metric("󰋊  Disk (/)")
 
     # Top processes header + sort toggles
     proc_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
@@ -457,6 +526,20 @@ def main() -> None:
         cpu_val.set_text(f"{int(round(cpu_pct * 100))}%{temp_s}")
         cpu_bar.set_fraction(cpu_pct)
 
+        # GPU
+        gpu = read_gpu()
+        if gpu is not None:
+            parts = [f"{gpu['busy']}%"]
+            if gpu["temp"] is not None:
+                parts.append(f"{gpu['temp']}°C")
+            if gpu["vram_str"]:
+                parts.append(gpu["vram_str"])
+            gpu_val.set_text("  •  ".join(parts))
+            gpu_bar.set_fraction(max(0.0, min(1.0, gpu["busy"] / 100.0)))
+            gpu_box.show()
+        else:
+            gpu_box.hide()
+
         # RAM
         used_g, total_g, ram_pct = read_mem()
         ram_val.set_text(f"{used_g:.1f} / {total_g:.1f} GiB")
@@ -491,10 +574,38 @@ def main() -> None:
         procs_box.show_all()
         return True
 
+    win.add_events(Gdk.EventMask.ENTER_NOTIFY_MASK | Gdk.EventMask.LEAVE_NOTIFY_MASK)
+    close_timer: dict = {"id": None}
+
+    def cancel_auto_close() -> None:
+        if close_timer["id"] is not None:
+            GLib.source_remove(close_timer["id"])
+            close_timer["id"] = None
+
+    def on_enter(_w, _e) -> bool:
+        cancel_auto_close()
+        return False
+
+    def on_leave(_w, e) -> bool:
+        if e.detail == Gdk.NotifyType.INFERIOR or e.mode != Gdk.CrossingMode.NORMAL:
+            return False
+        cancel_auto_close()
+
+        def _do_close() -> bool:
+            close_timer["id"] = None
+            cleanup_pid()
+            Gtk.main_quit()
+            return False
+
+        close_timer["id"] = GLib.timeout_add(LEAVE_CLOSE_MS, _do_close)
+        return False
+
     sort_cpu_btn.connect("clicked", lambda _b: set_sort("cpu"))
     sort_ram_btn.connect("clicked", lambda _b: set_sort("ram"))
     footer_btn.connect("clicked", lambda _b: (subprocess.Popen(["kitty", "-e", mon_cmd]), cleanup_pid(), Gtk.main_quit()))
     close_btn.connect("clicked", lambda _b: (cleanup_pid(), Gtk.main_quit()))
+    win.connect("enter-notify-event", on_enter)
+    win.connect("leave-notify-event", on_leave)
     win.connect("key-press-event", lambda _w, e: (cleanup_pid(), Gtk.main_quit()) if e.keyval == Gdk.KEY_Escape else False)
     win.connect("destroy", lambda _w: (cleanup_pid(), Gtk.main_quit()))
 

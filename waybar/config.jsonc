@@ -16,6 +16,9 @@
     "custom/mpris"
   ],
   "modules-right": [
+    "custom/record",
+    "custom/gamemode",
+    "custom/pomodoro",
     "group/system",
     "custom/updates",
     "group/audio",
@@ -37,6 +40,8 @@
       "custom/picker",
       "custom/random-theme",
       "custom/cliphist",
+      "custom/nightlight",
+      "idle_inhibitor",
       "custom/notification"
     ]
   },
@@ -156,6 +161,35 @@
     "exec": "$HOME/.config/waybar/scripts/weather.sh",
     "return-type": "json",
     "interval": 1800,
+    "on-click": "$HOME/.config/waybar/scripts/weather-popup.py &",
+    "tooltip": true
+  },
+  "custom/record": {
+    "exec": "$HOME/.config/hypr/scripts/record.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 8,
+    "on-click": "$HOME/.config/hypr/scripts/record.sh stop",
+    "tooltip": true
+  },
+  "custom/gamemode": {
+    "exec": "$HOME/.config/hypr/scripts/gamemode.sh status",
+    "return-type": "json",
+    "interval": 10,
+    "signal": 10,
+    "on-click": "$HOME/.config/hypr/scripts/gamemode.sh toggle",
+    "tooltip": true
+  },
+  "custom/pomodoro": {
+    "exec": "$HOME/.config/waybar/scripts/pomodoro.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 11,
+    "on-click": "$HOME/.config/waybar/scripts/pomodoro.sh toggle",
+    "on-click-right": "$HOME/.config/waybar/scripts/pomodoro.sh reset",
+    "on-click-middle": "$HOME/.config/waybar/scripts/pomodoro.sh skip",
+    "on-scroll-up": "$HOME/.config/waybar/scripts/pomodoro.sh plus",
+    "on-scroll-down": "$HOME/.config/waybar/scripts/pomodoro.sh minus",
     "tooltip": true
   },
   "custom/updates": {
@@ -257,10 +291,11 @@
     "format-ethernet": "󰈀",
     "format-disconnected": "󰤭",
     "tooltip-format": "<b>󰈀  {ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: {gwaddr}",
-    "tooltip-format-wifi": "<b>󰤨  {essid}</b> ({signalStrength}%)\nIP: <b>{ipaddr}/{cidr}</b>  •  {frequency} GHz\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Click: network editor</i>",
-    "tooltip-format-ethernet": "<b>󰈀  {ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: {gwaddr}\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Click: network editor</i>",
-    "tooltip-format-disconnected": "<b>󰤭  Disconnected</b>\n<i>Click: network editor</i>",
-    "on-click": "nm-connection-editor",
+    "tooltip-format-wifi": "<b>󰤨  {essid}</b> ({signalStrength}%)\nIP: <b>{ipaddr}/{cidr}</b>  •  {frequency} GHz\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Left: network popup  •  Right: network editor</i>",
+    "tooltip-format-ethernet": "<b>󰈀  {ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: {gwaddr}\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Left: network popup  •  Right: network editor</i>",
+    "tooltip-format-disconnected": "<b>󰤭  Disconnected</b>\n<i>Left: network popup  •  Right: network editor</i>",
+    "on-click": "$HOME/.config/waybar/scripts/wifi-popup.py &",
+    "on-click-right": "nm-connection-editor",
     "max-length": 50
   },
   "bluetooth": {
@@ -271,9 +306,10 @@
     "format-no-controller": "",
     "format-off": "",
     "interval": 30,
-    "on-click": "blueman-manager",
-    "tooltip-format": "<b>󰂯  {controller_alias}</b>\n{controller_address}\nConnected: <b>{num_connections}</b>\n<i>Click: blueman</i>",
-    "tooltip-format-connected": "<b>󰂱  {controller_alias}</b>\nConnected ({num_connections}):\n{device_enumerate}\n<i>Click: blueman</i>",
+    "on-click": "$HOME/.config/waybar/scripts/bluetooth-popup.py &",
+    "on-click-right": "blueman-manager",
+    "tooltip-format": "<b>󰂯  {controller_alias}</b>\n{controller_address}\nConnected: <b>{num_connections}</b>\n<i>Left: bluetooth popup  •  Right: blueman</i>",
+    "tooltip-format-connected": "<b>󰂱  {controller_alias}</b>\nConnected ({num_connections}):\n{device_enumerate}\n<i>Left: bluetooth popup  •  Right: blueman</i>",
     "tooltip-format-enumerate-connected": "• <b>{device_alias}</b> ({device_address})",
     "tooltip-format-enumerate-connected-battery": "• <b>{device_alias}</b> — <b>{device_battery_percentage}%</b>"
   },
@@ -326,6 +362,25 @@
     "tooltip": true,
     "tooltip-format": "<b>󰅌  Clipboard History</b>\nShortcut: <i>SUPER + V</i>"
   },
+  "custom/nightlight": {
+    "exec": "$HOME/.config/hypr/scripts/nightlight.sh status",
+    "return-type": "json",
+    "interval": 10,
+    "signal": 9,
+    "on-click": "$HOME/.config/hypr/scripts/nightlight.sh toggle",
+    "on-scroll-up": "$HOME/.config/hypr/scripts/nightlight.sh cooler",
+    "on-scroll-down": "$HOME/.config/hypr/scripts/nightlight.sh warmer",
+    "tooltip": true
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "<b>󰅶  Caffeine (ON)</b>\nIdle lock &amp; dim inhibited\n<i>Click to disable</i>",
+    "tooltip-format-deactivated": "<b>󰾪  Caffeine (OFF)</b>\nNormal idle timeouts active\n<i>Click to keep awake</i>"
+  },
   "custom/notification": {
     "tooltip": true,
     "format": "{icon}",
@@ -350,8 +405,9 @@
     "format": "󰸉",
     "on-click": "waypaper --backend hyprpaper --folder $HOME/hyprland-dotfiles/wallpapers --monitor All --random",
     "on-click-right": "waypaper",
+    "on-click-middle": "$HOME/.config/hypr/scripts/theme-switcher.sh menu",
     "tooltip": true,
-    "tooltip-format": "<b>󰸉  Wallpaper &amp; Theme</b>\nLeft: Random wallpaper\nRight: Open waypaper (<i>SUPER+SHIFT+B</i>)"
+    "tooltip-format": "<b>󰸉  Wallpaper &amp; Theme</b>\nLeft: Random wallpaper\nRight: Open waypaper (<i>SUPER+SHIFT+B</i>)\nMiddle: Theme &amp; scheme menu (<i>SUPER+SHIFT+N</i>)"
   },
   "image#archlinux": {
     "path": "/tmp/hyprland-dotfiles/assets/archlinux-logo.png",

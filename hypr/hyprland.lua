@@ -76,6 +76,11 @@ local topbar                  = "waybar"
 local screenshot              = "$HOME/.config/hypr/scripts/screenshot.sh full"
 local screenshot_to_clipboard = "$HOME/.config/hypr/scripts/screenshot.sh region"
 local screenshot_annotate     = "$HOME/.config/hypr/scripts/screenshot.sh annotate"
+local screenshot_ocr          = "$HOME/.config/hypr/scripts/screenshot.sh ocr"
+local emoji_picker            = "$HOME/.config/hypr/scripts/emoji-picker.sh"
+local record_region           = "$HOME/.config/hypr/scripts/record.sh region"
+local record_full             = "$HOME/.config/hypr/scripts/record.sh full"
+local record_gif              = "$HOME/.config/hypr/scripts/record.sh gif"
 local idle                    = "hypridle"
 local color_picker            = "hyprpicker -a --format=hex"
 local cliphist_watcher        = "wl-paste --watch cliphist store"
@@ -86,6 +91,11 @@ local wallpaper               = "waypaper --backend hyprpaper --folder $HOME/hyp
 local wallpaper_picker        = "waypaper"
 local cliphist_show           = "$HOME/.config/hypr/scripts/cliphist-wofi.sh"
 local desktop_cava            = "$HOME/.config/hypr/scripts/desktop-cava.py"
+local sticky_notes            = "$HOME/.config/hypr/scripts/sticky-notes.py"
+local osd                     = "$HOME/.config/hypr/scripts/osd.py"
+local nightlight              = "$HOME/.config/hypr/scripts/nightlight.sh"
+local gamemode                = "$HOME/.config/hypr/scripts/gamemode.sh"
+local theme_switcher          = "$HOME/.config/hypr/scripts/theme-switcher.sh"
 local keybinds_help           = "$HOME/.config/hypr/scripts/keybinds.py"
 local workspace_overview      = "$HOME/.config/hypr/scripts/workspace-overview.py"
 local workspace_snap          = "$HOME/.config/hypr/scripts/workspace-snap.sh"
@@ -243,7 +253,7 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(file_manager))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(file_manager))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(apps))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(notification_center))
@@ -259,11 +269,21 @@ hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:mus
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(color_picker))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(wleave))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(keybinds_help))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(nightlight .. " toggle"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(theme_switcher .. " menu"))
+hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd(theme_switcher .. " toggle-mode"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(sticky_notes .. " --toggle"))
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd(gamemode .. " toggle"))
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(workspace_overview))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot_to_clipboard))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(screenshot_annotate))
+hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(screenshot_ocr))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(emoji_picker))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(record_region))
+hl.bind(mainMod .. " + SHIFT + CTRL + R", hl.dsp.exec_cmd(record_full))
+hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd(record_gif))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(start_webcam_window))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(wallpaper_picker))
 
@@ -276,11 +296,12 @@ hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + CTRL + left",  hl.dsp.focus({ workspace = "e-1" }))
 
 -- Volume and brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ && v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') && notify-send -e -h string:x-canonical-private-synchronous:volume -h int:value:"$v" "Volume: ${v}%"]]), { repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd([[wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%- && v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}') && notify-send -e -h string:x-canonical-private-synchronous:volume -h int:value:"$v" "Volume: ${v}%"]]), { repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd([[wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -e -h string:x-canonical-private-synchronous:volume "Mute Toggled"]]))
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd([[brightnessctl set 5%+ && b=$(brightnessctl -m | cut -d, -f4 | tr -d '%') && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$b" "Brightness: ${b}%"]]), { repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd([[brightnessctl set 5%- && b=$(brightnessctl -m | cut -d, -f4 | tr -d '%') && notify-send -e -h string:x-canonical-private-synchronous:brightness -h int:value:"$b" "Brightness: ${b}%"]]), { repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(osd .. " volume-up"),       { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(osd .. " volume-down"),     { repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(osd .. " volume-mute"))
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd(osd .. " mic-mute"))
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(osd .. " brightness-up"),   { repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd(osd .. " brightness-down"), { repeating = true })
 hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioPause",       hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"))
@@ -382,18 +403,19 @@ end
 ---- LAYER RULES ----
 ---------------------
 
-local full_blurred_layers = {
-    "waybar",
-    "hyprlock",
-}
+hl.layer_rule({
+    name         = "blur-waybar",
+    match        = { namespace = "waybar" },
+    blur         = true,
+    blur_popups  = true,
+    ignore_alpha = 0.05,
+})
 
-for _, ns in ipairs(full_blurred_layers) do
-    hl.layer_rule({
-        name  = "blur-" .. ns,
-        match = { namespace = ns },
-        blur  = true,
-    })
-end
+hl.layer_rule({
+    name  = "blur-hyprlock",
+    match = { namespace = "hyprlock" },
+    blur  = true,
+})
 
 local overlay_blurred_layers = {
     "wofi",
@@ -403,7 +425,12 @@ local overlay_blurred_layers = {
     "waybar-media-popup",
     "waybar-audio-popup",
     "waybar-system-popup",
+    "waybar-wifi-popup",
+    "waybar-bluetooth-popup",
+    "waybar-weather-popup",
     "hypr-workspace-overview",
+    "hypr-osd",
+    "hypr-sticky-notes",
 }
 
 for _, ns in ipairs(overlay_blurred_layers) do
@@ -436,4 +463,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd('hyprctl setcursor "Bibata-Modern-Classic" 18')
     hl.exec_cmd(copy_assets_to_tmp .. " && " .. topbar)
     hl.exec_cmd(desktop_cava)
+    hl.exec_cmd(sticky_notes)
+    hl.exec_cmd(osd .. " --daemon")
 end)

@@ -13,6 +13,14 @@ if not raw.strip():
 
 try:
     payload = json.loads(raw)
+    try:
+        cache_tmp = "/tmp/waybar-weather-cache.json.tmp"
+        with open(cache_tmp, "w", encoding="utf-8") as cf:
+            json.dump(payload, cf)
+        import os
+        os.replace(cache_tmp, "/tmp/waybar-weather-cache.json")
+    except OSError:
+        pass
     cur = payload["current_condition"][0]
     area = payload.get("nearest_area", [{}])[0].get("areaName", [{}])[0].get("value", "Local")
     code = str(cur.get("weatherCode", ""))
@@ -67,7 +75,8 @@ try:
         f"<b>{icon}  {esc_area} — {esc_desc}</b>\n"
         f"Temp: <b>{html.escape(str(temp))}°C</b> (Feels like <b>{html.escape(str(feels))}°C</b>)\n"
         f"Humidity: <b>{html.escape(str(hum))}%</b>  •  Wind: <b>{html.escape(str(wind))} km/h</b>\n"
-        f"UV Index: <b>{html.escape(str(uv))}</b>  •  Visibility: <b>{html.escape(str(vis))} km</b>"
+        f"UV Index: <b>{html.escape(str(uv))}</b>  •  Visibility: <b>{html.escape(str(vis))} km</b>\n"
+        f"<i>Click: forecast popup</i>"
     )
 
     print(json.dumps({

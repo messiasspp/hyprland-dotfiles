@@ -11,7 +11,7 @@
   border: 2px solid alpha(@primary, 0.65);
   border-radius: 8px;
   padding: 12px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 }
 
 .notification-row {
@@ -24,7 +24,7 @@
   border: 2px solid alpha(@outline_variant, 0.75);
   border-radius: 8px;
   padding: 10px 12px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .notification.critical {
@@ -152,9 +152,49 @@
 }
 
 .widget-mpris {
-  background: alpha(@surface_container, 0.75);
-  border: 2px solid alpha(@outline_variant, 0.7);
+  background: alpha(@surface_container, 0.85);
+  border: 2px solid alpha(@outline_variant, 0.65);
   border-radius: 8px;
-  padding: 8px;
+  padding: 6px;
   margin: 6px 0;
+}
+
+.widget-mpris-player {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-radius: 8px;
+  padding: 6px;
+  margin: 0;
+}
+
+.widget-mpris-album-art {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.widget-mpris-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: @on_surface;
+}
+
+.widget-mpris-subtitle {
+  font-size: 11px;
+  color: @on_surface_variant;
+}
+
+.widget-mpris > box > button,
+.widget-mpris-player button {
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 6px;
+  color: @on_surface;
+}
+
+.widget-mpris > box > button:hover,
+.widget-mpris-player button:hover {
+  background: alpha(@primary_container, 0.85);
+  color: @on_primary_container;
 }

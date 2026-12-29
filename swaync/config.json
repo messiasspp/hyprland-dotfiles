@@ -70,11 +70,11 @@
       "actions": [
         {
           "label": "󰤨",
-          "command": "nm-connection-editor"
+          "command": "bash -c '$HOME/.config/waybar/scripts/wifi-popup.py &'"
         },
         {
           "label": "󰂯",
-          "command": "blueman-manager"
+          "command": "bash -c '$HOME/.config/waybar/scripts/bluetooth-popup.py &'"
         },
         {
           "label": "󰹑",

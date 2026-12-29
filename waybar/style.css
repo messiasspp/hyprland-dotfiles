@@ -2,7 +2,7 @@
 
 /* GENERAL */
 * {
-  font-family: "JetBrains Mono";
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
   font-size: 11px;
   font-weight: 700;
   min-height: 0;
@@ -101,6 +101,8 @@ window#waybar.hidden {
 #custom-picker,
 #custom-random-theme,
 #custom-cliphist,
+#custom-nightlight,
+#idle_inhibitor,
 #custom-notification {
   border-radius: 6px;
   padding: 1px 6px;
@@ -114,6 +116,8 @@ window#waybar.hidden {
 #custom-picker:hover,
 #custom-random-theme:hover,
 #custom-cliphist:hover,
+#custom-nightlight:hover,
+#idle_inhibitor:hover,
 #custom-notification:hover {
   background: alpha(@primary_container, 0.75);
   border-color: alpha(@primary, 0.7);
@@ -222,6 +226,74 @@ window#waybar.hidden {
   background: transparent;
 }
 
+@keyframes rec-pulse {
+  0% {
+    color: @error;
+  }
+  50% {
+    color: alpha(@error, 0.45);
+  }
+  100% {
+    color: @error;
+  }
+}
+
+#custom-record.idle {
+  padding: 0px;
+  margin: 0px;
+  border: none;
+  background: transparent;
+}
+
+#custom-record.recording {
+  background: transparent;
+  border: none;
+  color: @error;
+  animation-name: rec-pulse;
+  animation-duration: 1.4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+#custom-gamemode.off {
+  padding: 0px;
+  margin: 0px;
+  border: none;
+  background: transparent;
+}
+
+#custom-gamemode.on {
+  background: transparent;
+  border: none;
+  color: @tertiary;
+}
+
+#custom-pomodoro.idle {
+  background: transparent;
+  border: none;
+  color: @on_surface_variant;
+}
+
+#custom-pomodoro.work {
+  background: transparent;
+  border: none;
+  color: @primary;
+}
+
+#custom-pomodoro.break {
+  background: transparent;
+  border: none;
+  color: @tertiary;
+}
+
+#custom-pomodoro.paused {
+  background: transparent;
+  border: none;
+  color: @secondary;
+}
+
+#custom-nightlight.on,
+#idle_inhibitor.activated,
 #custom-notification.notification,
 #custom-notification.dnd-notification,
 #custom-notification.inhibited-notification,
@@ -261,10 +333,10 @@ window#waybar.hidden {
 
 /* TOOLTIPS & TRAY MENUS */
 tooltip {
-  background: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.94));
+  background: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.78));
   border: 2px solid alpha(@primary, 0.72);
   border-radius: 8px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: none;
 }
 
 tooltip label {
@@ -275,12 +347,12 @@ tooltip label {
 }
 
 #tray menu {
-  background: linear-gradient(12deg, alpha(@primary, 0.12), alpha(@background, 0.94));
+  background: linear-gradient(12deg, alpha(@primary, 0.12), alpha(@background, 0.82));
   border: 2px solid alpha(@primary, 0.55);
   border-radius: 8px;
   padding: 4px;
   color: @on_surface;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: none;
 }
 
 #tray menu menuitem {

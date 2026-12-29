@@ -11,6 +11,7 @@ import traceback
 
 PID_FILE = "/tmp/waybar-audio-popup.pid"
 LOG_FILE = "/tmp/waybar-audio-popup.log"
+LEAVE_CLOSE_MS = 1200
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 COLORS_CANDIDATES = [
     os.path.expanduser("~/.config/waybar/colors.css"),
@@ -316,7 +317,7 @@ def main() -> None:
     out_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
     out_mute = Gtk.Button(label="󰕾")
     out_mute.get_style_context().add_class("mute-btn")
-    out_adj = Gtk.Adjustment(value=50, lower=0, upper=150, step_increment=2, page_increment=5)
+    out_adj = Gtk.Adjustment(value=50, lower=0, upper=100, step_increment=2, page_increment=5)
     out_scale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=out_adj)
     out_scale.set_draw_value(False)
     out_pct = Gtk.Label(label="50%")
@@ -367,7 +368,7 @@ def main() -> None:
     def refresh() -> bool:
         state["updating"] = True
         o_vol, o_muted = get_volume_info("@DEFAULT_AUDIO_SINK@")
-        out_adj.set_value(min(150, o_vol))
+        out_adj.set_value(min(100, o_vol))
         out_pct.set_text(f"{o_vol}%")
         out_mute.set_label("󰖁" if o_muted else "󰕾")
 
@@ -400,9 +401,9 @@ def main() -> None:
 
     def on_out_change(_s, _scroll, value):
         if not state["updating"]:
-            pct = max(0, min(150, int(round(value))))
+            pct = max(0, min(100, int(round(value))))
             out_pct.set_text(f"{pct}%")
-            subprocess.Popen(["wpctl", "set-volume", "-l", "1.5", "@DEFAULT_AUDIO_SINK@", f"{pct}%"])
+            subprocess.Popen(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", f"{pct}%"])
         return False
 
     def on_mic_change(_s, _scroll, value):
@@ -412,12 +413,40 @@ def main() -> None:
             subprocess.Popen(["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SOURCE@", f"{pct}%"])
         return False
 
+    win.add_events(Gdk.EventMask.ENTER_NOTIFY_MASK | Gdk.EventMask.LEAVE_NOTIFY_MASK)
+    close_timer: dict = {"id": None}
+
+    def cancel_auto_close() -> None:
+        if close_timer["id"] is not None:
+            GLib.source_remove(close_timer["id"])
+            close_timer["id"] = None
+
+    def on_enter(_w, _e) -> bool:
+        cancel_auto_close()
+        return False
+
+    def on_leave(_w, e) -> bool:
+        if e.detail == Gdk.NotifyType.INFERIOR or e.mode != Gdk.CrossingMode.NORMAL:
+            return False
+        cancel_auto_close()
+
+        def _do_close() -> bool:
+            close_timer["id"] = None
+            cleanup_pid()
+            Gtk.main_quit()
+            return False
+
+        close_timer["id"] = GLib.timeout_add(LEAVE_CLOSE_MS, _do_close)
+        return False
+
     out_scale.connect("change-value", on_out_change)
     mic_scale.connect("change-value", on_mic_change)
     out_mute.connect("clicked", lambda _b: (subprocess.Popen(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]), GLib.timeout_add(100, lambda: (refresh(), False)[1])))
     mic_mute.connect("clicked", lambda _b: (subprocess.Popen(["wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle"]), GLib.timeout_add(100, lambda: (refresh(), False)[1])))
     pavu_btn.connect("clicked", lambda _b: (subprocess.Popen(["pavucontrol"]), cleanup_pid(), Gtk.main_quit()))
     close_btn.connect("clicked", lambda _b: (cleanup_pid(), Gtk.main_quit()))
+    win.connect("enter-notify-event", on_enter)
+    win.connect("leave-notify-event", on_leave)
     win.connect("key-press-event", lambda _w, e: (cleanup_pid(), Gtk.main_quit()) if e.keyval == Gdk.KEY_Escape else False)
     win.connect("destroy", lambda _w: (cleanup_pid(), Gtk.main_quit()))
 

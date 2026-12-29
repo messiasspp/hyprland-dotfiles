@@ -9,6 +9,7 @@ import sys
 import traceback
 
 PID_FILE = "/tmp/waybar-media-popup.pid"
+LEAVE_CLOSE_MS = 1200
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 MPRIS_ART = os.path.join(SCRIPT_DIR, "mpris-art.sh")
 COLORS_CANDIDATES = [
@@ -411,7 +412,35 @@ def main() -> None:
             return True
         return False
 
+    win.add_events(Gdk.EventMask.ENTER_NOTIFY_MASK | Gdk.EventMask.LEAVE_NOTIFY_MASK)
+    close_timer: dict = {"id": None}
+
+    def cancel_auto_close() -> None:
+        if close_timer["id"] is not None:
+            GLib.source_remove(close_timer["id"])
+            close_timer["id"] = None
+
+    def on_enter(_w, _e) -> bool:
+        cancel_auto_close()
+        return False
+
+    def on_leave(_w, e) -> bool:
+        if e.detail == Gdk.NotifyType.INFERIOR or e.mode != Gdk.CrossingMode.NORMAL:
+            return False
+        cancel_auto_close()
+
+        def _do_close() -> bool:
+            close_timer["id"] = None
+            cleanup_pid()
+            Gtk.main_quit()
+            return False
+
+        close_timer["id"] = GLib.timeout_add(LEAVE_CLOSE_MS, _do_close)
+        return False
+
     close_btn.connect("clicked", lambda _b: (cleanup_pid(), Gtk.main_quit()))
+    win.connect("enter-notify-event", on_enter)
+    win.connect("leave-notify-event", on_leave)
     win.connect("key-press-event", on_key)
     win.connect("destroy", lambda _w: (cleanup_pid(), Gtk.main_quit()))
 

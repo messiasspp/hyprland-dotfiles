@@ -27,8 +27,16 @@ FRIENDLY_ACTIONS = {
     "screenshot": "Screenshot (full screen)",
     "screenshot_to_clipboard": "Screenshot (region → clipboard)",
     "screenshot_annotate": "Screenshot (region → annotate)",
+    "screenshot_ocr": "Screen OCR (region → clipboard)",
+    "emoji_picker": "Emoji & Nerd Font picker",
+    "record_region": "Record screen (region)",
+    "record_full": "Record screen (full screen)",
+    "record_gif": "Record screen (region → GIF)",
     "start_webcam_window": "Open webcam window",
     "desktop_cava": "Desktop Cava visualizer",
+    "sticky_notes": "Desktop Sticky Notes",
+    "nightlight": "Toggle Night Light (hyprsunset)",
+    "gamemode": "Toggle Game / Performance Mode",
 }
 
 FRIENDLY_KEYS = {
@@ -37,6 +45,7 @@ FRIENDLY_KEYS = {
     "Escape": "ESC",
     "right": "→",
     "left": "←",
+    "period": ".",
 }
 
 
@@ -45,6 +54,24 @@ def describe_action(raw: str) -> str:
     m = re.search(r"hl\.dsp\.exec_cmd\(\s*([A-Za-z_][A-Za-z0-9_]*)", raw)
     if m:
         var = m.group(1)
+        if var == "osd":
+            if "volume-up" in raw:
+                return "Volume +5% (OSD)"
+            if "volume-down" in raw:
+                return "Volume -5% (OSD)"
+            if "volume-mute" in raw:
+                return "Mute / Unmute audio (OSD)"
+            if "mic-mute" in raw:
+                return "Mute / Unmute mic (OSD)"
+            if "brightness-up" in raw:
+                return "Brightness +5% (OSD)"
+            if "brightness-down" in raw:
+                return "Brightness -5% (OSD)"
+        if var == "theme_switcher":
+            if "toggle-mode" in raw:
+                return "Toggle Dark / Light mode"
+            if "menu" in raw:
+                return "Theme & palette switcher (Wofi)"
         label = FRIENDLY_ACTIONS.get(var, var.replace("_", " ").title())
         if "--toggle" in raw:
             label = f"Toggle {label}"

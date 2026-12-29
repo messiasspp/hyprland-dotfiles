@@ -59,6 +59,11 @@ packages=(
   grim 
   slurp 
   satty
+  wf-recorder
+  tesseract
+  tesseract-data-eng
+  tesseract-data-por
+  wtype
   nautilus 
   bibata-cursor-theme 
   papirus-icon-theme 
@@ -81,6 +86,7 @@ packages=(
   hypridle 
   hyprlock 
   hyprpicker 
+  hyprsunset
   hyprpolkitagent
 
   bluez
