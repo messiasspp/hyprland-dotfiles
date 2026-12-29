@@ -97,12 +97,14 @@ window {{
 }}
 
 #osd-card {{
-    background-image: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.92));
-    border: 2px solid alpha(@primary, 0.75);
-    border-radius: 12px;
-    padding: 10px 16px;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, alpha(@background, 0.56) 38%, alpha(@background, 0.68) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-top-color: rgba(255, 255, 255, 0.60);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 10px 18px;
     min-width: 260px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.46), inset 0 -1px 1px rgba(255, 255, 255, 0.14);
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
 }}
 

@@ -90,13 +90,14 @@
         },
         {
           "label": "⏻",
-          "command": "bash -c 'GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220'"
+          "command": "bash -c '$HOME/.config/hypr/scripts/power-menu.py &'"
         }
       ]
     },
     "mpris": {
       "image-size": 64,
-      "image-radius": 8
+      "image-radius": 12,
+      "blur": false
     }
   }
 }

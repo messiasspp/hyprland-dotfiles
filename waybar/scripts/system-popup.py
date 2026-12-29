@@ -61,11 +61,13 @@ window {{
 }}
 
 #sys-card {{
-    background-image: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.92));
-    border: 2px solid alpha(@primary, 0.75);
-    border-radius: 8px;
-    padding: 12px 14px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.56) 38%, alpha(@background, 0.68) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-top-color: rgba(255, 255, 255, 0.56);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
 }}
 
 #sys-title {{
@@ -83,10 +85,12 @@ window {{
 }}
 
 #metric-box {{
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.5);
-    border-radius: 8px;
-    padding: 8px 10px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-top-color: rgba(255, 255, 255, 0.36);
+    border-radius: 14px;
+    padding: 8px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }}
 
 #metric-label {{
@@ -117,10 +121,10 @@ progressbar progress {{
 }}
 
 #proc-row {{
-    background-color: alpha(@surface_container, 0.65);
-    border: 1px solid alpha(@outline_variant, 0.4);
-    border-radius: 6px;
-    padding: 4px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, alpha(@surface_container, 0.38) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 5px 10px;
 }}
 
 #proc-name {{
@@ -138,22 +142,20 @@ progressbar progress {{
 }}
 
 button.sort-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 10px;
     font-weight: 700;
     color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.8);
-    border: 1px solid alpha(@outline_variant, 0.6);
-    border-radius: 6px;
-    padding: 2px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 2px 10px;
     transition: all 160ms ease;
 }}
 
 button.sort-active {{
-    background-image: none;
-    background-color: alpha(@primary, 0.28);
-    border-color: @primary;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.32) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
     color: @on_surface;
 }}
 
@@ -162,13 +164,13 @@ button.sort-active label {{
 }}
 
 button.kill-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     color: @on_surface_variant;
     background-image: none;
     background-color: transparent;
     border: none;
-    border-radius: 4px;
+    border-radius: 999px;
     padding: 0px 4px;
     min-width: 18px;
     min-height: 18px;
@@ -180,36 +182,36 @@ button.kill-btn:hover {{
 }}
 
 button.footer-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     font-weight: 700;
-    color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.6);
-    border-radius: 8px;
-    padding: 5px 10px;
+    color: @on_surface;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, alpha(@surface_container, 0.46) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-top-color: rgba(255, 255, 255, 0.44);
+    border-radius: 999px;
+    padding: 6px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
     transition: all 160ms ease;
 }}
 
 button.footer-btn:hover {{
-    background-image: none;
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.28) 100%);
+    border-color: rgba(255, 255, 255, 0.56);
+    color: @on_surface;
 }}
 
 button.close-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 13px;
     color: @on_surface_variant;
     background-image: none;
     background-color: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     padding: 0px 4px;
-    min-width: 22px;
-    min-height: 22px;
+    min-width: 24px;
+    min-height: 24px;
 }}
 
 button.close-btn:hover {{
@@ -419,7 +421,7 @@ def main() -> None:
     GtkLayerShell.set_namespace(win, "waybar-system-popup")
     GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
     GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.RIGHT, True)
-    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 4)
+    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 6)
     GtkLayerShell.set_margin(win, GtkLayerShell.Edge.RIGHT, 260)
     GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.ON_DEMAND)
 

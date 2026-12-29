@@ -142,6 +142,8 @@ The default modifier key is `SUPER` (Windows key). Press **`SUPER + /`** anytime
 | `SUPER + CTRL + SHIFT + S`            | Screenshot Full Screen (Save & Copy)       |
 | `SUPER + SHIFT + R`                   | Record Region (Toggle MP4 + Audio)         |
 | `SUPER + CTRL + SHIFT + R`            | Record Full Screen (Toggle MP4 + Audio)    |
+| `SUPER + SHIFT + ALT + R`             | Record Region + Mic (Toggle MP4)           |
+| `SUPER + CTRL + ALT + R`              | Record Full Screen + Mic (Toggle MP4)      |
 | `SUPER + ALT + R`                     | Record Region → GIF                        |
 | `SUPER + 1-0`                         | Switch Workspaces                          |
 | `SUPER + SHIFT + 1-0`                 | Move Window to Workspace                   |

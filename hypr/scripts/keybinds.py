@@ -31,6 +31,8 @@ FRIENDLY_ACTIONS = {
     "emoji_picker": "Emoji & Nerd Font picker",
     "record_region": "Record screen (region)",
     "record_full": "Record screen (full screen)",
+    "record_region_mic": "Record screen (region + mic)",
+    "record_full_mic": "Record screen (full + mic)",
     "record_gif": "Record screen (region → GIF)",
     "start_webcam_window": "Open webcam window",
     "desktop_cava": "Desktop Cava visualizer",

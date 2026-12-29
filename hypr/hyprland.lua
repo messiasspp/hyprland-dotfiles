@@ -80,6 +80,8 @@ local screenshot_ocr          = "$HOME/.config/hypr/scripts/screenshot.sh ocr"
 local emoji_picker            = "$HOME/.config/hypr/scripts/emoji-picker.sh"
 local record_region           = "$HOME/.config/hypr/scripts/record.sh region"
 local record_full             = "$HOME/.config/hypr/scripts/record.sh full"
+local record_region_mic       = "$HOME/.config/hypr/scripts/record.sh region-mic"
+local record_full_mic         = "$HOME/.config/hypr/scripts/record.sh full-mic"
 local record_gif              = "$HOME/.config/hypr/scripts/record.sh gif"
 local idle                    = "hypridle"
 local color_picker            = "hyprpicker -a --format=hex"
@@ -99,7 +101,7 @@ local theme_switcher          = "$HOME/.config/hypr/scripts/theme-switcher.sh"
 local keybinds_help           = "$HOME/.config/hypr/scripts/keybinds.py"
 local workspace_overview      = "$HOME/.config/hypr/scripts/workspace-overview.py"
 local workspace_snap          = "$HOME/.config/hypr/scripts/workspace-snap.sh"
-local wleave                  = "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220"
+local wleave                  = "$HOME/.config/hypr/scripts/power-menu.py"
 
 
 -------------------------------
@@ -129,12 +131,12 @@ hl.env("CLUTTER_BACKEND", "wayland")
 
 hl.config({
     general = {
-        gaps_in     = 4,
-        gaps_out    = 8,
-        border_size = 2,
+        gaps_in     = 6,
+        gaps_out    = 10,
+        border_size = 1,
         col = {
-            active_border   = { colors = { primary_active_color, secondary_active_color, primary_active_color }, angle = 45 },
-            inactive_border = inactive_color,
+            active_border   = { colors = { "rgba(ffffff99)", primary_active_color, "rgba(ffffff66)" }, angle = 45 },
+            inactive_border = "rgba(ffffff28)",
         },
         resize_on_border = false,
         allow_tearing    = false,
@@ -142,9 +144,9 @@ hl.config({
     },
 
     decoration = {
-        rounding           = 8,
-        rounding_power     = 2.0,
-        active_opacity     = 0.95,
+        rounding           = 16,
+        rounding_power     = 4.0,
+        active_opacity     = 0.90,
         inactive_opacity   = 0.88,
         fullscreen_opacity = 0.95,
         dim_inactive       = true,
@@ -152,23 +154,23 @@ hl.config({
         dim_special      = 0.35,
         shadow = {
             enabled        = true,
-            range          = 20,
-            render_power   = 3,
-            color          = "rgba(00000077)",
-            color_inactive = "rgba(00000033)",
-            offset         = { 0, 2 },
+            range          = 28,
+            render_power   = 4,
+            color          = "rgba(00000044)",
+            color_inactive = "rgba(00000022)",
+            offset         = { 0, 6 },
         },
         blur = {
             enabled            = true,
-            size               = 6,
-            passes             = 2,
+            size               = 10,
+            passes             = 3,
             ignore_opacity     = true,
             new_optimizations  = true,
             xray               = false,
-            noise              = 0.0117,
-            contrast           = 0.8916,
-            brightness         = 0.9172,
-            vibrancy           = 0.1696,
+            noise              = 0.015,
+            contrast           = 1.0,
+            brightness         = 1.02,
+            vibrancy           = 0.24,
             vibrancy_darkness  = 0.0,
             special            = true,
             popups             = true,
@@ -283,6 +285,8 @@ hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(screenshot_ocr))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(emoji_picker))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(record_region))
 hl.bind(mainMod .. " + SHIFT + CTRL + R", hl.dsp.exec_cmd(record_full))
+hl.bind(mainMod .. " + SHIFT + ALT + R", hl.dsp.exec_cmd(record_region_mic))
+hl.bind(mainMod .. " + CTRL + ALT + R", hl.dsp.exec_cmd(record_full_mic))
 hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd(record_gif))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(start_webcam_window))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(wallpaper_picker))
@@ -334,22 +338,6 @@ hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
-
--- Smart gaps: no gaps, borders, or rounding when only 1 tiled window is visible
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
-hl.window_rule({
-    name        = "no-gaps-wtv1",
-    match       = { float = false, workspace = "w[tv1]" },
-    border_size = 0,
-    rounding    = 0,
-})
-hl.window_rule({
-    name        = "no-gaps-f1",
-    match       = { float = false, workspace = "f[1]" },
-    border_size = 0,
-    rounding    = 0,
-})
 
 hl.window_rule({
     name           = "suppress-maximize-events",
@@ -422,6 +410,7 @@ local overlay_blurred_layers = {
     "swaync-control-center",
     "swaync-notification-window",
     "wleave",
+    "hypr-power-menu",
     "waybar-media-popup",
     "waybar-audio-popup",
     "waybar-system-popup",

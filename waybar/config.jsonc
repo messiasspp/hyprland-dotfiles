@@ -339,7 +339,7 @@
   },
   "custom/power": {
     "format": "⏻",
-    "on-click": "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 wleave -b 3 -c 18 -r 18 -L 340 -R 340 -T 220 -B 220",
+    "on-click": "$HOME/.config/hypr/scripts/power-menu.py &",
     "on-click-right": "hyprlock",
     "tooltip": true,
     "tooltip-format": "<b>⏻  Power</b>\nLeft: Power menu (<i>SUPER+ESC</i>)\nRight: Lock screen"

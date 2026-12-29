@@ -102,11 +102,13 @@ window {{
 }}
 
 #weather-card {{
-    background-image: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.90));
-    border: 2px solid alpha(@primary, 0.75);
-    border-radius: 10px;
-    padding: 12px 14px;
-    box-shadow: none;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.56) 38%, alpha(@background, 0.68) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-top-color: rgba(255, 255, 255, 0.56);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
 }}
 
@@ -125,10 +127,12 @@ window {{
 }}
 
 #hero-box {{
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.55);
-    border-radius: 8px;
-    padding: 10px 12px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.40);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }}
 
 #hero-icon {{
@@ -160,10 +164,12 @@ window {{
 }}
 
 #hour-card {{
-    background-color: alpha(@surface_container, 0.65);
-    border: 1px solid alpha(@outline_variant, 0.45);
-    border-radius: 8px;
-    padding: 6px 4px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.42) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-top-color: rgba(255, 255, 255, 0.36);
+    border-radius: 14px;
+    padding: 7px 4px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }}
 
 #hour-time {{
@@ -193,10 +199,10 @@ window {{
 }}
 
 #day-row {{
-    background-color: alpha(@surface_container, 0.62);
-    border: 1px solid alpha(@outline_variant, 0.42);
-    border-radius: 7px;
-    padding: 6px 10px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, alpha(@surface_container, 0.38) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 6px 12px;
 }}
 
 #day-name {{
@@ -246,20 +252,19 @@ button.icon-btn {{
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 13px;
     color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.55);
-    border-radius: 6px;
-    padding: 0px 5px;
-    min-width: 24px;
-    min-height: 24px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 0px 6px;
+    min-width: 26px;
+    min-height: 26px;
     transition: all 160ms ease;
 }}
 
 button.icon-btn:hover {{
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.28) 100%);
+    border-color: rgba(255, 255, 255, 0.54);
+    color: @on_surface;
 }}
 
 button.close-btn {{
@@ -269,10 +274,10 @@ button.close-btn {{
     background-image: none;
     background-color: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     padding: 0px 4px;
-    min-width: 22px;
-    min-height: 22px;
+    min-width: 24px;
+    min-height: 24px;
 }}
 
 button.close-btn:hover {{
@@ -445,7 +450,7 @@ def main() -> None:
     GtkLayerShell.set_layer(win, GtkLayerShell.Layer.OVERLAY)
     GtkLayerShell.set_namespace(win, "waybar-weather-popup")
     GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
-    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 4)
+    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 6)
     GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.ON_DEMAND)
 
     card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)

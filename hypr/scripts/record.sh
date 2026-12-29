@@ -7,6 +7,7 @@ PID_FILE="/tmp/hypr-record.pid"
 START_FILE="/tmp/hypr-record.start"
 FILE_TRACK="/tmp/hypr-record.file"
 MODE_TRACK="/tmp/hypr-record.mode"
+MODS_FILE="/tmp/hypr-record.mods"
 MODE="${1:-region}"
 
 signal_waybar() {
@@ -24,7 +25,47 @@ is_recording() {
   return 1
 }
 
+cleanup_audio_mix() {
+  if [[ -f "$MODS_FILE" ]]; then
+    tac "$MODS_FILE" 2>/dev/null | while read -r id; do
+      if [[ -n "$id" ]]; then
+        pactl unload-module "$id" 2>/dev/null || true
+      fi
+    done
+    rm -f "$MODS_FILE"
+  fi
+}
+
+setup_audio_mix() {
+  cleanup_audio_mix
+  local mod_null mod_sink mod_mic sink source
+  mod_null="$(pactl load-module module-null-sink sink_name=hypr_rec_mix sink_properties=device.description=HyprRecordMix 2>/dev/null || true)"
+  if [[ -z "$mod_null" ]]; then
+    return 1
+  fi
+  printf '%s\n' "$mod_null" >> "$MODS_FILE"
+
+  sink="$(pactl get-default-sink 2>/dev/null || true)"
+  if [[ -n "$sink" ]]; then
+    mod_sink="$(pactl load-module module-loopback source="${sink}.monitor" sink=hypr_rec_mix latency_msec=20 2>/dev/null || true)"
+    if [[ -n "$mod_sink" ]]; then
+      printf '%s\n' "$mod_sink" >> "$MODS_FILE"
+    fi
+  fi
+
+  source="$(pactl get-default-source 2>/dev/null || true)"
+  if [[ -n "$source" ]]; then
+    mod_mic="$(pactl load-module module-loopback source="$source" sink=hypr_rec_mix latency_msec=20 2>/dev/null || true)"
+    if [[ -n "$mod_mic" ]]; then
+      printf '%s\n' "$mod_mic" >> "$MODS_FILE"
+    fi
+  fi
+
+  printf 'hypr_rec_mix.monitor'
+}
+
 cleanup_state() {
+  cleanup_audio_mix
   rm -f "$PID_FILE" "$START_FILE" "$FILE_TRACK" "$MODE_TRACK"
 }
 
@@ -90,13 +131,25 @@ start_recording() {
   file="${DIR}/recording-${ts}.mp4"
 
   local -a args=()
-  if [[ "$rec_mode" == "region" || "$rec_mode" == "gif" ]]; then
+  if [[ "$rec_mode" == "region" || "$rec_mode" == "region-mic" || "$rec_mode" == "gif" ]]; then
     local geom
     geom="$(slurp -d)" || exit 0
     args+=(-g "$geom")
   fi
 
-  if [[ "$rec_mode" != "gif" ]]; then
+  if [[ "$rec_mode" == "region-mic" || "$rec_mode" == "full-mic" ]]; then
+    local mix_src
+    mix_src="$(setup_audio_mix || true)"
+    if [[ -n "$mix_src" ]]; then
+      args+=("--audio=${mix_src}")
+    else
+      local sink
+      sink="$(pactl get-default-sink 2>/dev/null || true)"
+      if [[ -n "$sink" ]]; then
+        args+=("--audio=${sink}.monitor")
+      fi
+    fi
+  elif [[ "$rec_mode" != "gif" ]]; then
     local sink
     sink="$(pactl get-default-sink 2>/dev/null || true)"
     if [[ -n "$sink" ]]; then
@@ -117,7 +170,7 @@ start_recording() {
 }
 
 case "$MODE" in
-  region|full|gif)
+  region|full|region-mic|full-mic|gif)
     if is_recording; then
       stop_recording
     else
@@ -135,13 +188,17 @@ case "$MODE" in
       if (( elapsed < 0 )); then elapsed=0; fi
       rec_mode="$(cat "$MODE_TRACK" 2>/dev/null || echo "region")"
       mmss="$(printf '%02d:%02d' $(( elapsed / 60 )) $(( elapsed % 60 )))"
-      printf '{"text": "● %s", "class": "recording", "tooltip": "<b>󰑋  Recording (%s)</b>\\nElapsed: <b>%s</b>\\n<i>Click to stop &amp; save</i>"}\n' "$mmss" "$rec_mode" "$mmss"
+      if [[ "$rec_mode" == *-mic ]]; then
+        printf '{"text": "● %s 󰍬", "class": "recording", "tooltip": "<b>󰑋  Recording (%s)</b>\\nElapsed: <b>%s</b>\\nDesktop audio + microphone\\n<i>Click to stop &amp; save</i>"}\n' "$mmss" "$rec_mode" "$mmss"
+      else
+        printf '{"text": "● %s", "class": "recording", "tooltip": "<b>󰑋  Recording (%s)</b>\\nElapsed: <b>%s</b>\\n<i>Click to stop &amp; save</i>"}\n' "$mmss" "$rec_mode" "$mmss"
+      fi
     else
       printf '{"text": "", "class": "idle"}\n'
     fi
     ;;
   *)
-    echo "Usage: $0 {region|full|gif|stop|status}" >&2
+    echo "Usage: $0 {region|full|region-mic|full-mic|gif|stop|status}" >&2
     exit 1
     ;;
 esac

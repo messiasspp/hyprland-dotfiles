@@ -129,11 +129,13 @@ window {{
 }}
 
 #notes-card {{
-    background-image: linear-gradient(12deg, alpha(@primary, 0.14), alpha(@background, 0.84));
-    border: 2px solid alpha(@primary, 0.65);
-    border-radius: 10px;
-    padding: 12px 14px;
-    box-shadow: none;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.54) 38%, alpha(@background, 0.66) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-top-color: rgba(255, 255, 255, 0.56);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
 }}
 
@@ -149,24 +151,24 @@ button.tab-btn {{
     font-size: 10px;
     font-weight: 700;
     color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.55);
-    border-radius: 6px;
-    padding: 2px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.40);
+    border-radius: 999px;
+    padding: 3px 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
     transition: all 160ms ease;
 }}
 
 button.tab-btn:hover {{
-    background-color: alpha(@primary_container, 0.75);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, alpha(@primary, 0.26) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
+    color: @on_surface;
 }}
 
 button.tab-active {{
-    background-image: none;
-    background-color: alpha(@primary, 0.28);
-    border-color: @primary;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.32) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
     color: @on_surface;
 }}
 
@@ -181,10 +183,10 @@ button.close-btn {{
     background-image: none;
     background-color: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     padding: 0px 4px;
-    min-width: 22px;
-    min-height: 22px;
+    min-width: 24px;
+    min-height: 24px;
 }}
 
 button.close-btn:hover {{
@@ -193,14 +195,19 @@ button.close-btn:hover {{
 }}
 
 #task-row {{
-    background-color: alpha(@surface_container, 0.58);
-    border: 1px solid alpha(@outline_variant, 0.42);
-    border-radius: 7px;
-    padding: 4px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.42) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-top-color: rgba(255, 255, 255, 0.36);
+    border-radius: 12px;
+    padding: 5px 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }}
 
 #task-row.done {{
-    background-color: alpha(@surface_container, 0.34);
+    background-image: none;
+    background-color: alpha(@surface_container, 0.26);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
 }}
 
 button.task-check {{
@@ -231,7 +238,7 @@ button.del-btn {{
     background-image: none;
     background-color: transparent;
     border: none;
-    border-radius: 4px;
+    border-radius: 999px;
     padding: 0px 4px;
     min-width: 18px;
     min-height: 18px;
@@ -253,15 +260,17 @@ entry {{
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     color: @on_surface;
-    background-color: alpha(@background, 0.65);
-    border: 1px solid alpha(@outline_variant, 0.65);
-    border-radius: 7px;
-    padding: 4px 8px;
-    min-height: 26px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, alpha(@background, 0.48) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-top-color: rgba(255, 255, 255, 0.46);
+    border-radius: 999px;
+    padding: 4px 12px;
+    min-height: 28px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }}
 
 entry:focus {{
-    border-color: @primary;
+    border-color: rgba(255, 255, 255, 0.58);
 }}
 
 button.add-btn {{
@@ -269,18 +278,18 @@ button.add-btn {{
     font-size: 13px;
     font-weight: 700;
     color: @on_surface;
-    background-image: none;
-    background-color: alpha(@primary, 0.28);
-    border: 1px solid alpha(@primary, 0.65);
-    border-radius: 7px;
-    padding: 2px 10px;
-    min-height: 26px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, alpha(@primary, 0.34) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.46);
+    border-radius: 999px;
+    padding: 2px 11px;
+    min-height: 28px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
     transition: all 160ms ease;
 }}
 
 button.add-btn:hover {{
-    background-color: alpha(@primary, 0.42);
-    border-color: @primary;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.38) 0%, alpha(@primary, 0.48) 100%);
+    border-color: rgba(255, 255, 255, 0.66);
 }}
 
 button.clear-btn {{
@@ -288,17 +297,17 @@ button.clear-btn {{
     font-size: 10px;
     font-weight: 600;
     color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.55);
-    border: 1px solid alpha(@outline_variant, 0.45);
-    border-radius: 6px;
-    padding: 3px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.42) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 999px;
+    padding: 3px 10px;
     transition: all 160ms ease;
 }}
 
 button.clear-btn:hover {{
-    background-color: alpha(@error, 0.22);
-    border-color: @error;
+    background-image: none;
+    background-color: alpha(@error, 0.25);
+    border-color: alpha(@error, 0.6);
     color: @error;
 }}
 
@@ -311,10 +320,11 @@ textview text {{
 }}
 
 #pad-frame {{
-    background-color: alpha(@background, 0.45);
-    border: 1px solid alpha(@outline_variant, 0.55);
-    border-radius: 8px;
-    padding: 6px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, alpha(@background, 0.40) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }}
 
 scrolledwindow scrollbar slider {{

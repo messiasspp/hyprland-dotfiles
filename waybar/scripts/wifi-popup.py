@@ -60,11 +60,13 @@ window {{
 }}
 
 #wifi-card {{
-    background-image: linear-gradient(12deg, alpha(@primary, 0.16), alpha(@background, 0.92));
-    border: 2px solid alpha(@primary, 0.75);
-    border-radius: 8px;
-    padding: 12px 14px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.56) 38%, alpha(@background, 0.68) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-top-color: rgba(255, 255, 255, 0.56);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
 }}
 
 #wifi-title {{
@@ -105,10 +107,12 @@ window {{
 }}
 
 #active-box {{
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.55);
-    border-radius: 8px;
-    padding: 8px 10px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-top-color: rgba(255, 255, 255, 0.36);
+    border-radius: 14px;
+    padding: 8px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }}
 
 #active-name {{
@@ -125,59 +129,58 @@ window {{
 }}
 
 #pw-box {{
-    background-color: alpha(@surface_container, 0.85);
-    border: 1px solid alpha(@primary, 0.65);
-    border-radius: 8px;
-    padding: 8px 10px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, alpha(@surface_container, 0.48) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-top-color: rgba(255, 255, 255, 0.48);
+    border-radius: 16px;
+    padding: 10px 12px;
 }}
 
 #pw-label {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     font-weight: 700;
     color: @on_surface;
 }}
 
 entry {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     color: @on_surface;
-    background-color: alpha(@background, 0.85);
-    border: 1px solid alpha(@outline_variant, 0.7);
-    border-radius: 6px;
-    padding: 4px 8px;
-    min-height: 26px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, alpha(@background, 0.50) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 999px;
+    padding: 4px 12px;
+    min-height: 28px;
 }}
 
 entry:focus {{
-    border-color: @primary;
+    border-color: rgba(255, 255, 255, 0.58);
 }}
 
 button.toggle-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 10px;
     font-weight: 700;
     color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.82);
-    border: 1px solid alpha(@outline_variant, 0.65);
-    border-radius: 6px;
-    padding: 2px 8px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.40);
+    border-radius: 999px;
+    padding: 2px 10px;
     min-height: 24px;
     transition: all 160ms ease;
 }}
 
 button.toggle-btn:hover {{
-    background-image: none;
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, alpha(@primary, 0.26) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
+    color: @on_surface;
 }}
 
 button.toggle-active {{
-    background-image: none;
-    background-color: alpha(@primary, 0.28);
-    border-color: @primary;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.32) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
     color: @on_surface;
 }}
 
@@ -186,50 +189,47 @@ button.toggle-active label {{
 }}
 
 button.icon-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 13px;
     color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.75);
-    border: 1px solid alpha(@outline_variant, 0.6);
-    border-radius: 6px;
-    padding: 0px 5px;
-    min-width: 24px;
-    min-height: 24px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 0px 6px;
+    min-width: 26px;
+    min-height: 26px;
     transition: all 160ms ease;
 }}
 
 button.icon-btn:hover {{
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.28) 100%);
+    border-color: rgba(255, 255, 255, 0.54);
+    color: @on_surface;
 }}
 
 button.item-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     font-weight: 600;
     color: @on_surface;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.82);
-    border: 2px solid alpha(@outline_variant, 0.6);
-    border-radius: 8px;
-    padding: 6px 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, alpha(@surface_container, 0.44) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-top-color: rgba(255, 255, 255, 0.38);
+    border-radius: 14px;
+    padding: 7px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
     transition: all 160ms ease;
 }}
 
 button.item-btn:hover {{
-    background-image: none;
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, alpha(@primary, 0.26) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
+    color: @on_surface;
 }}
 
 button.item-active {{
-    background-image: none;
-    background-color: alpha(@primary, 0.28);
-    border-color: @primary;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, alpha(@primary, 0.32) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
     color: @on_surface;
 }}
 
@@ -239,72 +239,70 @@ button.item-active label {{
 }}
 
 button.item-active:hover {{
-    background-image: none;
-    background-color: alpha(@primary, 0.38);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.36) 0%, alpha(@primary, 0.40) 100%);
     color: @on_surface;
 }}
 
 #item-meta {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 10px;
     color: @on_surface_variant;
 }}
 
 button.action-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 10px;
     font-weight: 700;
     color: @on_surface;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.85);
-    border: 1px solid alpha(@outline_variant, 0.65);
-    border-radius: 6px;
-    padding: 3px 9px;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, alpha(@surface_container, 0.46) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 3px 10px;
     transition: all 160ms ease;
 }}
 
 button.action-btn:hover {{
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.28) 100%);
+    border-color: rgba(255, 255, 255, 0.54);
+    color: @on_surface;
 }}
 
 button.action-primary {{
-    background-color: alpha(@primary, 0.32);
-    border-color: @primary;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.38) 100%);
+    border-color: rgba(255, 255, 255, 0.52);
 }}
 
 button.footer-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 11px;
     font-weight: 700;
-    color: @on_surface_variant;
-    background-image: none;
-    background-color: alpha(@surface_container, 0.72);
-    border: 1px solid alpha(@outline_variant, 0.6);
-    border-radius: 8px;
-    padding: 5px 10px;
+    color: @on_surface;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, alpha(@surface_container, 0.46) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-top-color: rgba(255, 255, 255, 0.44);
+    border-radius: 999px;
+    padding: 6px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
     transition: all 160ms ease;
 }}
 
 button.footer-btn:hover {{
-    background-image: none;
-    background-color: alpha(@primary_container, 0.85);
-    border-color: @primary;
-    color: @on_primary_container;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.28) 100%);
+    border-color: rgba(255, 255, 255, 0.56);
+    color: @on_surface;
 }}
 
 button.close-btn {{
-    font-family: "JetBrains Mono", sans-serif;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
     font-size: 13px;
     color: @on_surface_variant;
     background-image: none;
     background-color: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     padding: 0px 4px;
-    min-width: 22px;
-    min-height: 22px;
+    min-width: 24px;
+    min-height: 24px;
 }}
 
 button.close-btn:hover {{
@@ -502,7 +500,7 @@ def main() -> None:
     GtkLayerShell.set_namespace(win, "waybar-wifi-popup")
     GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
     GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.RIGHT, True)
-    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 4)
+    GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 6)
     GtkLayerShell.set_margin(win, GtkLayerShell.Edge.RIGHT, 12)
     GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.ON_DEMAND)
 
