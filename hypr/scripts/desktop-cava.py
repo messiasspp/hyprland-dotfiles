@@ -179,28 +179,23 @@ def render_bars(ctx, width: int, height: int, levels: list[float], max_bar_h: fl
     sec = colors["secondary"]
     ter = colors["tertiary"]
 
-    bar_grad = cairo.LinearGradient(0, height - max_bar_h, 0, height)
-    bar_grad.add_color_stop_rgba(0.0, ter[0], ter[1], ter[2], alpha)
-    bar_grad.add_color_stop_rgba(0.5, pri[0], pri[1], pri[2], alpha)
-    bar_grad.add_color_stop_rgba(1.0, sec[0], sec[1], sec[2], alpha)
-    ctx.set_source(bar_grad)
-
     gap = max(2.0, width / (NUM_BARS * 5.0))
     bar_w = (width - gap * (NUM_BARS - 1)) / NUM_BARS
     if bar_w < 1.0:
         bar_w = max(1.0, width / NUM_BARS)
         gap = 0.0
-    radius = min(bar_w / 2.0, 6.0)
+    radius = min(bar_w / 2.0, 8.0)
 
     for i in range(NUM_BARS):
         val = levels[i] if i < len(levels) else 0.0
         bh = max(0.0, min(max_bar_h, val * max_bar_h))
-        if bh < 1.5:
+        if bh < 2.0:
             continue
         x = i * (bar_w + gap)
         y = height - bh
         r = min(radius, bh / 2.0)
 
+        # Rounded-top capsule bar path
         ctx.new_sub_path()
         ctx.arc(x + bar_w - r, y + r, r, -math.pi / 2, 0)
         ctx.line_to(x + bar_w, height)
@@ -208,7 +203,36 @@ def render_bars(ctx, width: int, height: int, levels: list[float], max_bar_h: fl
         ctx.line_to(x, y + r)
         ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
         ctx.close_path()
-        ctx.fill()
+
+        # Translucent Liquid Glass body fill
+        bar_grad = cairo.LinearGradient(x, y, x, height)
+        bar_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.42 * alpha)
+        bar_grad.add_color_stop_rgba(0.22, pri[0], pri[1], pri[2], 0.44 * alpha)
+        bar_grad.add_color_stop_rgba(0.65, sec[0], sec[1], sec[2], 0.32 * alpha)
+        bar_grad.add_color_stop_rgba(1.0, ter[0], ter[1], ter[2], 0.18 * alpha)
+        ctx.set_source(bar_grad)
+        ctx.fill_preserve()
+
+        # 1.0px luminous specular rim
+        rim_grad = cairo.LinearGradient(x, y, x, height)
+        rim_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.68 * alpha)
+        rim_grad.add_color_stop_rgba(0.45, 1.0, 1.0, 1.0, 0.22 * alpha)
+        rim_grad.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.08 * alpha)
+        ctx.set_source(rim_grad)
+        ctx.set_line_width(1.0)
+        ctx.stroke()
+
+        # Top-left glass glint highlight
+        if bh > r * 2.5 and bar_w >= 6.0:
+            glint_end = y + min(bh * 0.45, 42.0)
+            glint_grad = cairo.LinearGradient(x + 2.0, y + r, x + 2.0, glint_end)
+            glint_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.38 * alpha)
+            glint_grad.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.0)
+            ctx.set_source(glint_grad)
+            ctx.set_line_width(1.2)
+            ctx.move_to(x + 2.0, y + r)
+            ctx.line_to(x + 2.0, glint_end)
+            ctx.stroke()
 
 
 def render_frame(
@@ -258,50 +282,67 @@ def render_frame(
     has_art = art_surface is not None and art_surface.get_width() > 0 and art_surface.get_height() > 0
     lay = compute_layout(width, height, has_art)
 
-    render_bars(ctx, width, height, levels, lay["max_bar_h"], colors, 0.66 * vis)
+    render_bars(ctx, width, height, levels, lay["max_bar_h"], colors, 0.88 * vis)
 
-    # Layer 3: Waybar-themed shadowed glass card IN FRONT of Cava (bottom-left)
+    # Layer 3: Apple Liquid Glass card IN FRONT of Cava (bottom-left)
     bg = colors["background"]
     cx, cy, cw, ch = lay["card_x"], lay["card_y"], lay["card_w"], lay["card_h"]
+    card_r = 22.0
 
     # Soft multi-pass drop shadow so the card floats over the Cava bars
-    draw_soft_shadow(ctx, cx, cy, cw, ch, 8.0, vis)
+    draw_soft_shadow(ctx, cx, cy, cw, ch, card_r, vis)
 
-    # Diagonal glass gradient matching Waybar
-    card_grad = cairo.LinearGradient(cx, cy + ch, cx + cw, cy)
-    card_grad.add_color_stop_rgba(0.0, pri[0], pri[1], pri[2], 0.22 * vis)
-    card_grad.add_color_stop_rgba(0.45, bg[0], bg[1], bg[2], 0.88 * vis)
-    card_grad.add_color_stop_rgba(1.0, bg[0], bg[1], bg[2], 0.92 * vis)
-    rounded_rect(ctx, cx, cy, cw, ch, 8.0)
+    # Diagonal Liquid Glass specular fill
+    card_grad = cairo.LinearGradient(cx, cy, cx + cw, cy + ch)
+    card_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.24 * vis)
+    card_grad.add_color_stop_rgba(0.38, bg[0], bg[1], bg[2], 0.62 * vis)
+    card_grad.add_color_stop_rgba(1.0, bg[0], bg[1], bg[2], 0.74 * vis)
+    rounded_rect(ctx, cx, cy, cw, ch, card_r)
     ctx.set_source(card_grad)
     ctx.fill_preserve()
-    ctx.set_source_rgba(pri[0], pri[1], pri[2], 0.72 * vis)
-    ctx.set_line_width(2.0)
+
+    # 1.2px diagonal white specular rim
+    rim_grad = cairo.LinearGradient(cx, cy, cx + cw, cy + ch)
+    rim_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.56 * vis)
+    rim_grad.add_color_stop_rgba(0.5, 1.0, 1.0, 1.0, 0.26 * vis)
+    rim_grad.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.14 * vis)
+    ctx.set_source(rim_grad)
+    ctx.set_line_width(1.2)
+    ctx.stroke()
+
+    # Inner top specular highlight
+    inner_grad = cairo.LinearGradient(cx, cy + 1.5, cx, cy + ch * 0.45)
+    inner_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.24 * vis)
+    inner_grad.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.0)
+    rounded_rect(ctx, cx + 1.5, cy + 1.5, cw - 3.0, ch - 3.0, card_r - 1.5)
+    ctx.set_source(inner_grad)
+    ctx.set_line_width(1.0)
     ctx.stroke()
 
     if has_art:
         art_size = lay["art_size"]
         art_x = lay["art_x"]
         art_y = lay["art_y"]
+        art_r = 16.0
         sw = art_surface.get_width()
         sh = art_surface.get_height()
-        # Bass-reactive @primary glow halo around the cover art
+        # Subtle bass-reactive @primary glow halo around the cover art
         if bass > 0.02:
             glow_steps = 5
             for gi in range(glow_steps, 0, -1):
                 spread = gi * (2.0 + bass * 3.0)
                 ga = (0.14 * bass * (1.0 - gi / (glow_steps + 1.2))) * vis
-                rounded_rect(ctx, art_x - spread, art_y - spread, art_size + spread * 2.0, art_size + spread * 2.0, 8.0 + spread * 0.5)
+                rounded_rect(ctx, art_x - spread, art_y - spread, art_size + spread * 2.0, art_size + spread * 2.0, art_r + spread * 0.5)
                 ctx.set_source_rgba(pri[0], pri[1], pri[2], ga)
                 ctx.fill()
 
         # Subtle shadow under cover art
-        rounded_rect(ctx, art_x - 1.0, art_y + 3.0, art_size + 2.0, art_size + 2.0, 8.0)
+        rounded_rect(ctx, art_x - 1.0, art_y + 3.0, art_size + 2.0, art_size + 2.0, art_r)
         ctx.set_source_rgba(0.0, 0.0, 0.0, 0.35 * vis)
         ctx.fill()
 
         ctx.save()
-        rounded_rect(ctx, art_x, art_y, art_size, art_size, 8.0)
+        rounded_rect(ctx, art_x, art_y, art_size, art_size, art_r)
         ctx.clip()
         ctx.translate(art_x, art_y)
         ctx.scale(art_size / sw, art_size / sh)
@@ -310,10 +351,10 @@ def render_frame(
         ctx.restore()
 
         ctx.save()
-        rounded_rect(ctx, art_x, art_y, art_size, art_size, 8.0)
-        border_alpha = min(1.0, (0.72 + bass * 0.28)) * vis
-        ctx.set_source_rgba(pri[0], pri[1], pri[2], border_alpha)
-        ctx.set_line_width(2.0 + bass * 1.0)
+        rounded_rect(ctx, art_x, art_y, art_size, art_size, art_r)
+        border_alpha = min(0.75, 0.42 + bass * 0.30) * vis
+        ctx.set_source_rgba(1.0, 1.0, 1.0, border_alpha)
+        ctx.set_line_width(1.2)
         ctx.stroke()
         ctx.restore()
 
@@ -327,33 +368,37 @@ def render_frame(
         draw_text(ctx, ctrl_x + 1.0, lay["artist_y"] + 1.0, ctrl_w, artist, "JetBrains Mono 10", (0.0, 0.0, 0.0), 0.75 * vis)
         draw_text(ctx, ctrl_x, lay["artist_y"], ctrl_w, artist, "JetBrains Mono 10", on_surf_var, 0.92 * vis)
 
-    # Control buttons (Prev / Play-Pause / Next)
+    # Control buttons (Prev / Play-Pause / Next) — Liquid Glass pills
     for action, icon, bx, by, bw, bh in lay["buttons"]:
         is_primary = action == "play-pause"
         is_hover = hover_btn == action
-        rounded_rect(ctx, bx, by, bw, bh, 8.0)
+        r_btn = bh / 2.0
+        rounded_rect(ctx, bx, by, bw, bh, r_btn)
+        btn_grad = cairo.LinearGradient(bx, by, bx + bw, by + bh)
         if is_primary:
-            ctx.set_source_rgba(pri[0], pri[1], pri[2], (0.98 if is_hover else 0.88) * vis)
+            btn_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, (0.44 if is_hover else 0.36) * vis)
+            btn_grad.add_color_stop_rgba(1.0, pri[0], pri[1], pri[2], (0.94 if is_hover else 0.85) * vis)
+            ctx.set_source(btn_grad)
             ctx.fill_preserve()
-            ctx.set_source_rgba(pri[0], pri[1], pri[2], 0.98 * vis)
-            ctx.set_line_width(2.0)
+            ctx.set_source_rgba(1.0, 1.0, 1.0, (0.62 if is_hover else 0.46) * vis)
+            ctx.set_line_width(1.0)
             ctx.stroke()
             fg = on_pri
         else:
             if is_hover:
-                ctx.set_source_rgba(pri[0], pri[1], pri[2], 0.42 * vis)
+                btn_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.32 * vis)
+                btn_grad.add_color_stop_rgba(1.0, pri[0], pri[1], pri[2], 0.34 * vis)
             else:
-                ctx.set_source_rgba(surf_c[0], surf_c[1], surf_c[2], 0.85 * vis)
+                btn_grad.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.20 * vis)
+                btn_grad.add_color_stop_rgba(1.0, surf_c[0], surf_c[1], surf_c[2], 0.50 * vis)
+            ctx.set_source(btn_grad)
             ctx.fill_preserve()
-            if is_hover:
-                ctx.set_source_rgba(pri[0], pri[1], pri[2], 0.92 * vis)
-            else:
-                ctx.set_source_rgba(outline_v[0], outline_v[1], outline_v[2], 0.85 * vis)
-            ctx.set_line_width(2.0)
+            ctx.set_source_rgba(1.0, 1.0, 1.0, (0.54 if is_hover else 0.28) * vis)
+            ctx.set_line_width(1.0)
             ctx.stroke()
             fg = on_surf
 
-        draw_text(ctx, bx + bw / 2.0 - 8.0, by + 7.0, 24.0, icon, "JetBrains Mono 14", fg, vis)
+        draw_text(ctx, bx + bw / 2.0 - 8.0, by + 7.0, 24.0, icon, "JetBrainsMono Nerd Font 14", fg, vis)
 
 
 def kill_existing() -> bool:

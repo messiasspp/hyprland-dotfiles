@@ -7,7 +7,7 @@
 }
 
 .control-center {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.56) 38%, alpha(@background, 0.68) 100%);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, alpha(@background, 0.74) 42%, alpha(@background, 0.82) 100%);
   border: 1px solid rgba(255, 255, 255, 0.30);
   border-top-color: rgba(255, 255, 255, 0.56);
   border-bottom-color: rgba(255, 255, 255, 0.16);
@@ -22,12 +22,12 @@
 }
 
 .notification {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, alpha(@surface_container, 0.52) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-top-color: rgba(255, 255, 255, 0.44);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, alpha(@background, 0.80) 45%, alpha(@surface_container, 0.86) 100%);
+  border: 1px solid alpha(@on_surface, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.52);
   border-radius: 18px;
   padding: 10px 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 .notification.critical {
@@ -44,7 +44,26 @@
 }
 
 .body {
-  color: @on_surface_variant;
+  color: alpha(@on_surface, 0.88);
+}
+
+.notification-action {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, alpha(@surface_container_high, 0.72) 100%);
+  border: 1px solid alpha(@on_surface, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.44);
+  border-radius: 999px;
+  color: @on_surface;
+  font-weight: 700;
+  margin: 4px 3px 0 3px;
+  padding: 6px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: all 160ms ease;
+}
+
+.notification-action:hover {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, alpha(@primary, 0.34) 100%);
+  border-color: rgba(255, 255, 255, 0.56);
+  color: @on_surface;
 }
 
 .close-button {

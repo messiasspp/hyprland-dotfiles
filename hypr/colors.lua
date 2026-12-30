@@ -13,8 +13,8 @@ return {
     inverse_on_surface = "rgb(303030)",
     inverse_on_surfaceAlpha = "303030",
 
-    inverse_primary = "rgb(9b442a)",
-    inverse_primaryAlpha = "9b442a",
+    inverse_primary = "rgb(9b432d)",
+    inverse_primaryAlpha = "9b432d",
 
     inverse_surface = "rgb(e2e2e2)",
     inverse_surfaceAlpha = "e2e2e2",
@@ -28,29 +28,29 @@ return {
     on_error_container = "rgb(ffdad6)",
     on_error_containerAlpha = "ffdad6",
 
-    on_primary = "rgb(5e1702)",
-    on_primaryAlpha = "5e1702",
+    on_primary = "rgb(5e1705)",
+    on_primaryAlpha = "5e1705",
 
-    on_primary_container = "rgb(ffdbd1)",
-    on_primary_containerAlpha = "ffdbd1",
+    on_primary_container = "rgb(ffdad2)",
+    on_primary_containerAlpha = "ffdad2",
 
-    on_primary_fixed = "rgb(3b0a00)",
-    on_primary_fixedAlpha = "3b0a00",
+    on_primary_fixed = "rgb(3c0700)",
+    on_primary_fixedAlpha = "3c0700",
 
-    on_primary_fixed_variant = "rgb(7c2d15)",
-    on_primary_fixed_variantAlpha = "7c2d15",
+    on_primary_fixed_variant = "rgb(7d2d18)",
+    on_primary_fixed_variantAlpha = "7d2d18",
 
-    on_secondary = "rgb(442a22)",
-    on_secondaryAlpha = "442a22",
+    on_secondary = "rgb(442a23)",
+    on_secondaryAlpha = "442a23",
 
-    on_secondary_container = "rgb(ffdbd1)",
-    on_secondary_containerAlpha = "ffdbd1",
+    on_secondary_container = "rgb(ffdad2)",
+    on_secondary_containerAlpha = "ffdad2",
 
-    on_secondary_fixed = "rgb(2c150f)",
-    on_secondary_fixedAlpha = "2c150f",
+    on_secondary_fixed = "rgb(2c1510)",
+    on_secondary_fixedAlpha = "2c1510",
 
-    on_secondary_fixed_variant = "rgb(5d4037)",
-    on_secondary_fixed_variantAlpha = "5d4037",
+    on_secondary_fixed_variant = "rgb(5d4038)",
+    on_secondary_fixed_variantAlpha = "5d4038",
 
     on_surface = "rgb(e2e2e2)",
     on_surfaceAlpha = "e2e2e2",
@@ -58,17 +58,17 @@ return {
     on_surface_variant = "rgb(c6c6c6)",
     on_surface_variantAlpha = "c6c6c6",
 
-    on_tertiary = "rgb(3b2f05)",
-    on_tertiaryAlpha = "3b2f05",
+    on_tertiary = "rgb(3c2f04)",
+    on_tertiaryAlpha = "3c2f04",
 
-    on_tertiary_container = "rgb(f5e1a7)",
-    on_tertiary_containerAlpha = "f5e1a7",
+    on_tertiary_container = "rgb(f7e1a6)",
+    on_tertiary_containerAlpha = "f7e1a6",
 
-    on_tertiary_fixed = "rgb(231b00)",
-    on_tertiary_fixedAlpha = "231b00",
+    on_tertiary_fixed = "rgb(231a00)",
+    on_tertiary_fixedAlpha = "231a00",
 
-    on_tertiary_fixed_variant = "rgb(524619)",
-    on_tertiary_fixed_variantAlpha = "524619",
+    on_tertiary_fixed_variant = "rgb(544519)",
+    on_tertiary_fixed_variantAlpha = "544519",
 
     outline = "rgb(919191)",
     outlineAlpha = "919191",
@@ -76,38 +76,38 @@ return {
     outline_variant = "rgb(474747)",
     outline_variantAlpha = "474747",
 
-    primary = "rgb(ffb5a0)",
-    primaryAlpha = "ffb5a0",
+    primary = "rgb(ffb4a2)",
+    primaryAlpha = "ffb4a2",
 
-    primary_container = "rgb(7c2d15)",
-    primary_containerAlpha = "7c2d15",
+    primary_container = "rgb(7d2d18)",
+    primary_containerAlpha = "7d2d18",
 
-    primary_fixed = "rgb(ffdbd1)",
-    primary_fixedAlpha = "ffdbd1",
+    primary_fixed = "rgb(ffdad2)",
+    primary_fixedAlpha = "ffdad2",
 
-    primary_fixed_dim = "rgb(ffb5a0)",
-    primary_fixed_dimAlpha = "ffb5a0",
+    primary_fixed_dim = "rgb(ffb4a2)",
+    primary_fixed_dimAlpha = "ffb4a2",
 
     scrim = "rgb(000000)",
     scrimAlpha = "000000",
 
-    secondary = "rgb(e7bdb2)",
-    secondaryAlpha = "e7bdb2",
+    secondary = "rgb(e7bdb3)",
+    secondaryAlpha = "e7bdb3",
 
-    secondary_container = "rgb(5d4037)",
-    secondary_containerAlpha = "5d4037",
+    secondary_container = "rgb(5d4038)",
+    secondary_containerAlpha = "5d4038",
 
-    secondary_fixed = "rgb(ffdbd1)",
-    secondary_fixedAlpha = "ffdbd1",
+    secondary_fixed = "rgb(ffdad2)",
+    secondary_fixedAlpha = "ffdad2",
 
-    secondary_fixed_dim = "rgb(e7bdb2)",
-    secondary_fixed_dimAlpha = "e7bdb2",
+    secondary_fixed_dim = "rgb(e7bdb3)",
+    secondary_fixed_dimAlpha = "e7bdb3",
 
     shadow = "rgb(000000)",
     shadowAlpha = "000000",
 
-    source_color = "rgb(924b36)",
-    source_colorAlpha = "924b36",
+    source_color = "rgb(f56541)",
+    source_colorAlpha = "f56541",
 
     surface = "rgb(131313)",
     surfaceAlpha = "131313",
@@ -133,22 +133,22 @@ return {
     surface_dim = "rgb(131313)",
     surface_dimAlpha = "131313",
 
-    surface_tint = "rgb(ffb5a0)",
-    surface_tintAlpha = "ffb5a0",
+    surface_tint = "rgb(ffb4a2)",
+    surface_tintAlpha = "ffb4a2",
 
     surface_variant = "rgb(474747)",
     surface_variantAlpha = "474747",
 
-    tertiary = "rgb(d8c58d)",
-    tertiaryAlpha = "d8c58d",
+    tertiary = "rgb(dac58d)",
+    tertiaryAlpha = "dac58d",
 
-    tertiary_container = "rgb(524619)",
-    tertiary_containerAlpha = "524619",
+    tertiary_container = "rgb(544519)",
+    tertiary_containerAlpha = "544519",
 
-    tertiary_fixed = "rgb(f5e1a7)",
-    tertiary_fixedAlpha = "f5e1a7",
+    tertiary_fixed = "rgb(f7e1a6)",
+    tertiary_fixedAlpha = "f7e1a6",
 
-    tertiary_fixed_dim = "rgb(d8c58d)",
-    tertiary_fixed_dimAlpha = "d8c58d",
+    tertiary_fixed_dim = "rgb(dac58d)",
+    tertiary_fixed_dimAlpha = "dac58d",
 
 }

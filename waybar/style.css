@@ -43,23 +43,24 @@ window#waybar.hidden {
 .modules-left>widget>*,
 .modules-center>widget>*,
 .modules-right>widget>* {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.56) 42%, alpha(@background, 0.68) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top-color: rgba(255, 255, 255, 0.26);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background-image: none;
+  background-color: alpha(@background, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   padding: 1px 8px;
-  margin: 1px 1px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  margin: 1px 2px;
+  min-height: 22px;
+  box-shadow: none;
   transition: all 200ms ease;
 }
 
 .modules-left>widget>*:hover,
 .modules-center>widget>*:hover,
 .modules-right>widget>*:hover {
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.30) 100%);
-  border-color: rgba(255, 255, 255, 0.34);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32);
+  background-image: none;
+  background-color: alpha(@primary, 0.24);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: none;
 }
 
 /* TRANSPARENT WRAPPER GROUPS */
@@ -99,8 +100,20 @@ window#waybar.empty #window {
   transition: all 200ms ease;
 }
 
+#bluetooth,
+#network,
+#battery,
+#privacy {
+  font-size: 13px;
+  padding: 0px 5px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
 #tools>*>* {
-  padding: 0px 1px;
+  padding: 0px;
   transition: all 200ms ease;
 }
 
@@ -114,13 +127,14 @@ window#waybar.empty #window {
 #idle_inhibitor,
 #custom-notification {
   border-radius: 999px;
-  padding: 1px 6px;
-  margin: 0px 1px;
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.56) 42%, alpha(@background, 0.68) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top-color: rgba(255, 255, 255, 0.26);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  min-width: 24px;
+  min-height: 22px;
+  padding: 1px 2px;
+  margin: 1px 2px;
+  background-image: none;
+  background-color: alpha(@background, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
   transition: all 200ms ease;
 }
 
@@ -131,22 +145,24 @@ window#waybar.empty #window {
 #custom-nightlight:hover,
 #idle_inhibitor:hover,
 #custom-notification:hover {
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.30) 0%, alpha(@primary, 0.32) 100%);
-  border-color: rgba(255, 255, 255, 0.56);
+  background-image: none;
+  background-color: alpha(@primary, 0.24);
+  border-color: rgba(255, 255, 255, 0.28);
   color: @on_surface;
 }
 
 /* WORKSPACES */
 #workspaces {
-  padding: 0px 3px;
+  padding: 2px 2px;
 }
 
 #workspaces button {
   padding: 0px 7px;
-  margin: 1px 2px;
+  margin: 1px 1px;
   min-width: 18px;
   border-radius: 999px;
-  color: @on_surface_variant;
+  color: @on_surface;
+  font-weight: 700;
   background: transparent;
   background-image: none;
   border: 1px solid transparent;
@@ -155,7 +171,8 @@ window#waybar.empty #window {
 }
 
 #workspaces button label {
-  color: @on_surface_variant;
+  color: @on_surface;
+  font-weight: 700;
 }
 
 #workspaces button:hover {
@@ -169,11 +186,12 @@ window#waybar.empty #window {
 }
 
 #workspaces button.active {
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.38) 0%, alpha(@primary, 0.85) 100%);
+  background-image: none;
+  background-color: alpha(@primary, 0.58);
   color: @on_primary;
   min-width: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
 }
 
 #workspaces button.active label {
@@ -195,27 +213,20 @@ window#waybar.empty #window {
 }
 
 /* ACCENTED GLASS PILLS */
-#images {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, alpha(@secondary, 0.20) 45%, alpha(@surface_container, 0.46) 100%);
-}
-
-#system {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, alpha(@tertiary, 0.18) 45%, alpha(@surface_container, 0.46) 100%);
-}
-
-#gpu {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, alpha(@primary, 0.18) 45%, alpha(@surface_container, 0.46) 100%);
-}
-
+#images,
+#system,
+#gpu,
 #audio {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, alpha(@primary_fixed_dim, 0.20) 45%, alpha(@surface_container, 0.46) 100%);
+  background-image: none;
+  background-color: alpha(@background, 0.18);
 }
 
 #clock {
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, alpha(@primary, 0.26) 45%, alpha(@surface_container, 0.50) 100%);
-  border-color: rgba(255, 255, 255, 0.20);
-  border-top-color: rgba(255, 255, 255, 0.32);
-  padding: 1px 9px;
+  background-image: none;
+  background-color: alpha(@background, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  padding: 1px 10px;
 }
 
 #custom-updates.has-updates {
@@ -301,15 +312,19 @@ window#waybar.empty #window {
 }
 
 #custom-power {
-  padding: 1px 8px;
+  background: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 0px 4px;
   color: @error;
-  border-color: rgba(255, 255, 255, 0.14);
   transition: all 200ms ease;
 }
 
 #custom-power:hover {
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, alpha(@error, 0.42) 100%);
-  border-color: rgba(255, 255, 255, 0.56);
+  background: transparent;
+  background-image: none;
+  border: none;
   color: @on_surface;
 }
 
@@ -331,11 +346,9 @@ window#waybar.empty #window {
 /* TOOLTIPS & TRAY MENUS — Liquid Glass */
 tooltip {
   background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.58) 38%, alpha(@background, 0.72) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-top-color: rgba(255, 255, 255, 0.58);
-  border-bottom-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.44), inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 
 tooltip label {
@@ -347,13 +360,11 @@ tooltip label {
 
 #tray menu {
   background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, alpha(@background, 0.60) 38%, alpha(@background, 0.74) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  border-top-color: rgba(255, 255, 255, 0.56);
-  border-bottom-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
   padding: 6px;
   color: @on_surface;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.10);
+  box-shadow: none;
 }
 
 #tray menu menuitem {

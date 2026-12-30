@@ -22,6 +22,7 @@
     "group/system",
     "custom/updates",
     "group/audio",
+    "tray",
     "group/indicators",
     "custom/power"
   ],
@@ -48,7 +49,6 @@
   "group/indicators": {
     "orientation": "horizontal",
     "modules": [
-      "tray",
       "privacy",
       "bluetooth",
       "network",
@@ -126,8 +126,8 @@
     "icon-spacing": 6
   },
   "tray": {
-    "icon-size": 16,
-    "spacing": 4,
+    "icon-size": 14,
+    "spacing": 6,
     "reverse-direction": true,
     "ignore-list": [
       "blueman",
@@ -288,7 +288,7 @@
   "network": {
     "format": "{ifname}",
     "format-wifi": "󰤨",
-    "format-ethernet": "󰈀",
+    "format-ethernet": "󰛳",
     "format-disconnected": "󰤭",
     "tooltip-format": "<b>󰈀  {ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: {gwaddr}",
     "tooltip-format-wifi": "<b>󰤨  {essid}</b> ({signalStrength}%)\nIP: <b>{ipaddr}/{cidr}</b>  •  {frequency} GHz\n󰕒 {bandwidthUpBytes}  󰇚 {bandwidthDownBytes}\n<i>Left: network popup  •  Right: network editor</i>",
